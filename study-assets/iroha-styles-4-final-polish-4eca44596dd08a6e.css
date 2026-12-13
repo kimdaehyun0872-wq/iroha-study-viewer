@@ -849,8 +849,12 @@
   html body.iroha-modern #screen-library .chat-bubble .chat-meaning-mask {
     width:auto!important;
     max-width:100%!important;
-    margin:2px 0 0!important;
-    min-height:44px!important;
+    margin:0!important;
+    min-height:34px!important;
+  }
+  html body.iroha-modern #screen-library .chat-bubble .chat-ja.lib-resource-speech {
+    min-height:0!important;
+    line-height:1.75!important;
   }
   html body.iroha-modern #screen-library .chat-bubble .chat-meaning-mask.reveal {
     width:100%!important;
@@ -2403,6 +2407,10 @@ html body.iroha-modern .word-card-tools .iroha-word-auto-tts {
   font-size: var(--fs-note);
 }
 html body.iroha-modern #examView:has(.exam-book-trigger) .exam-hero h2 {
+  display: none !important;
+}
+/* 교재 모드에서는 진도가 아래 숫자 칸에 있으니, 설명 문장이 없는 빈 진도 카드는 숨김 */
+html body.iroha-modern #examView:has(.exam-book-trigger) .exam-hero:not(:has(.exam-progress-note)) {
   display: none !important;
 }
 .exam-hub-status {

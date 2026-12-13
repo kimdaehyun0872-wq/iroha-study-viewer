@@ -19,7 +19,7 @@ ${S.split(',').map(s => `${s}.active`).join(',')}{background:${C.bg}${I}}
 ${each('.progress-bar')}{height:16px${I};border-radius:999px${I};background:${C.off}${I};overflow:hidden${I};border:0${I}}
 ${each('.progress-fill')}{border-radius:999px${I};background:linear-gradient(180deg,#5FE0C3 0 30%,${C.teal} 30%)${I};transition:width .45s cubic-bezier(.3,1.4,.5,1)${I}}
 
-${each('.rb-study-card,.exam-view>section.exam-card,.exam-view>section.exam-question-card')}{background:#fff${I};border:2px solid ${C.line}${I};border-bottom-width:5px${I};border-radius:22px${I};box-shadow:none${I}}
+${each('.rb-study-card,.exam-view>section.exam-card:not(.ui-practice-entry),.exam-view>section.exam-question-card')}{background:#fff${I};border:2px solid ${C.line}${I};border-bottom-width:5px${I};border-radius:22px${I};box-shadow:none${I}}
 ${each('.q-type')}{font-family:${J}${I};font-weight:400${I};color:${C.pur}${I};letter-spacing:0${I}}
 ${each('#qMainText')}{color:${C.ink}${I}}
 

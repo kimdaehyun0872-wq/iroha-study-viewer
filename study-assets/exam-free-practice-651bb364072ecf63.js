@@ -151,7 +151,7 @@ if(button&&finished){
 }
 view.querySelector('.exam-hub-actions button[onclick*="openExamVocab"] span')?.remove();
 }
-if(!view.querySelector('[data-practice="start"]')){const box=document.createElement('section');box.className='exam-card ui-practice-entry';box.innerHTML='<button type="button" class="exam-action" data-practice="start"><b>단원 연습</b><span>현재 단원 진행 기록 유지 · 하루 '+PDAY+'문제</span></button>';(view.querySelector('.phone-scroll-body')||view).append(box);}
+if(!view.querySelector('[data-practice="start"]')){const box=document.createElement('section');box.className='exam-card ui-practice-entry';box.innerHTML='<button type="button" class="exam-action" data-practice="start"><b>단원 연습</b><span>하루 '+PDAY+'문제</span></button>';(view.querySelector('.phone-scroll-body')||view).append(box);}
 }
 $('screen-exam').addEventListener('click',event=>{
  const button=event.target.closest('[data-practice]');
