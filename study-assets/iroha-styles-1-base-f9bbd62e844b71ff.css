@@ -9809,7 +9809,7 @@ h3,
     background:#f0fdf4;
   }
   #textbookPicker .textbook-unit[data-study-status="current"] {
-    background:#eff6ff;
+    background:#EFEBFF;
   }
   #textbookPicker .textbook-unit[data-study-status="progress"] {
     background:#fffbeb;
@@ -9821,8 +9821,8 @@ h3,
   }
   #textbookPicker .textbook-unit[data-study-status="current"] .textbook-unit-mark,
   #textbookPicker .textbook-unit[data-study-status="current"] .textbook-unit-progress {
-    color:#1d4ed8;
-    background:#dbeafe;
+    color:#5B45D6;
+    background:#E2DBFF;
   }
   #textbookPicker .textbook-unit[data-study-status="progress"] .textbook-unit-mark,
   #textbookPicker .textbook-unit[data-study-status="progress"] .textbook-unit-progress {
@@ -9835,7 +9835,7 @@ h3,
     background:#f1f5f9;
   }
   #textbookPicker .textbook-unit[aria-current="true"] {
-    box-shadow:inset 0 0 0 1px #93c5fd;
+    box-shadow:inset 0 0 0 1.5px #B8AEF2;
   }
   @media (max-width: 600px) {
     .screen {
@@ -14595,6 +14595,10 @@ h3,
   html body.iroha-modern .design-duplicate-heading {
     display:none!important;
   }
+  /* 제목과 번호가 모두 위 머리줄과 겹치면 빈 줄도 남기지 않음 */
+  html body.iroha-modern .exam-section-title:has(h2.design-duplicate-heading):has(>span.design-counter-original):not(:has(small)) {
+    display:none!important;
+  }
   html body.iroha-modern .design-back-icon {
     display:block;
     width:22px;
@@ -15590,7 +15594,7 @@ h3,
     color:#166534!important;
   }
   html body.iroha-modern #textbookPicker .textbook-unit[data-study-status="current"] :is(.textbook-unit-mark,.textbook-unit-progress) {
-    color:#1d4ed8!important;
+    color:#5B45D6!important;
   }
   html body.iroha-modern #textbookPicker .textbook-unit[data-study-status="progress"] :is(.textbook-unit-mark,.textbook-unit-progress) {
     color:#92400e!important;

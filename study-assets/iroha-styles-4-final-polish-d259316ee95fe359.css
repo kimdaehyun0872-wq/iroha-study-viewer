@@ -1635,7 +1635,7 @@
   html body.iroha-modern :is(#screen-exam,#screen-evening) .exam-question-card .exam-feedback .iroha-all-choice-meaning {
     border:0!important;
     padding:0!important;
-    margin:8px 0 12px!important;
+    margin:8px 0 0!important;
     background:transparent!important;
   }
   /* 보기 해석: 정답은 초록, 내가 고른 오답은 붉은 테두리 */
@@ -3019,4 +3019,42 @@ html body.iroha-modern :is(#screen-exam.exam-reading,#screen-evening.exam-readin
 }
 html body.iroha-modern :is(#screen-exam.exam-reading,#screen-evening.exam-reading) .exam-jp .reading-segment[data-reading-label] b {
   vertical-align:super;
+}
+
+/* 설정 > 학습 탭: 제목 모양과 간격을 한 가지로, 카드 안 카드 없애기 */
+@layer hand-controls {
+  html body.iroha-modern #iroha-settings-panel-scope > .set-group-title {
+    margin-top:20px!important;
+  }
+  html body.iroha-modern #screen-settings #furiganaModeSettings > h3 {
+    margin:20px 0 4px!important;
+    font-family:'Jua','Noto Sans KR',system-ui,sans-serif!important;
+    font-weight:400!important;
+    font-size:1.02rem!important;
+    color:#6C5CE7!important;
+    letter-spacing:0!important;
+  }
+  html body.iroha-modern #screen-settings #iroha-settings-panel-scope > #studyScopeDetails > summary {
+    padding-left:0!important;
+    padding-right:0!important;
+  }
+  html body.iroha-modern #screen-settings #irohaHomonymSettingGroup {
+    margin:20px 0 0!important;
+    padding:0!important;
+    border:0!important;
+    border-radius:0!important;
+    background:none!important;
+    box-shadow:none!important;
+  }
+  html body.iroha-modern #screen-settings .setting-label {
+    font-size:var(--fs-body)!important;
+    font-weight:700!important;
+    color:#2A2540!important;
+  }
+  html body.iroha-modern #screen-settings .setting-label small {
+    display:block!important;
+    font-size:var(--fs-caption)!important;
+    font-weight:400!important;
+    color:#6B6585!important;
+  }
 }

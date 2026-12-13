@@ -435,7 +435,7 @@ function paintChip() {
  }
  if (!show) { chip.hidden = true; if (pop) pop.hidden = true; return; }
  // 단어 카드 위 줄(듣기 버튼 옆)에 넣어 카드 테두리와 겹치지 않게
- const meta = document.querySelector('#screen-study .rb-study-meta');
+ const meta = document.querySelector('#screen-study .word-card-tools') || document.querySelector('#screen-study .rb-study-meta');
  if (meta && meta.firstElementChild !== chip) meta.prepend(chip);
  const key = wordKey(row), l = wordLevel(key);
  chipKey = key;
@@ -688,7 +688,7 @@ html[data-roadmap="1"] #screen-zen .rb-daily-panel .rb-task-list { display:none 
 .rm-primary { background:#6c5ce7 !important; color:#fff !important; border-color:#6c5ce7 !important; }
 #rmLvl { position:fixed; z-index:2147481000; right:12px; top:calc(env(safe-area-inset-top,0px) + 76px); border:1px solid #e7e3f5; border-radius:999px; background:#fff; color:#4a4366; font:600 .75rem/1 system-ui,sans-serif; padding:7px 10px; box-shadow:0 2px 8px rgba(20,26,40,.08); cursor:pointer; }
 #rmLvl[hidden] { display:none; }
-.rb-study-meta > #rmLvl { position:static; margin-right:auto; box-shadow:none; align-self:center; }
+.word-card-tools > #rmLvl, .rb-study-meta > #rmLvl { position:static; margin-right:auto; box-shadow:none; align-self:center; }
 #rmLvl::before { content:''; display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:6px; background:#f0a23b; vertical-align:1px; }
 #rmLvl[data-lv="hard"]::before { background:#e5534b; }
 #rmLvl[data-lv="easy"]::before { background:#2e9a5f; }
