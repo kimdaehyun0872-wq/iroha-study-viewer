@@ -910,17 +910,23 @@
     box-shadow:none!important;
   }
   html body.iroha-modern #screen-exam #examVocabList .exam-vocab-top {
-    display:flex!important;
-    flex-direction:column!important;
-    align-items:stretch!important;
-    gap:8px!important;
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto!important;
+    align-items:center!important;
+    gap:6px 10px!important;
   }
+  html body.iroha-modern #screen-exam #examVocabList .exam-vocab-top > div > .exam-vocab-word { grid-column:1; grid-row:1; }
+  html body.iroha-modern #screen-exam #examVocabList .exam-vocab-top > .exam-vocab-state { grid-column:2; grid-row:1; }
+  html body.iroha-modern #screen-exam #examVocabList .exam-vocab-top > div > .exam-vocab-book { grid-column:1 / -1; grid-row:2; }
+  html body.iroha-modern #screen-exam #examVocabList .exam-vocab-top > div > .exam-vocab-meaning { grid-column:1 / -1; grid-row:3; margin:0!important; }
+  html body.iroha-modern #screen-exam #examVocabList .exam-vocab-mask { min-height:38px!important; padding:7px 14px!important; }
+  html body.iroha-modern #screen-exam #examVocabList .exam-vocab-row { padding:12px 14px!important; }
   html body.iroha-modern #screen-exam #examVocabList .exam-vocab-top>div {
     display:contents!important;
   }
   html body.iroha-modern #screen-exam #examVocabList .exam-vocab-state {
     order:0;
-    align-self:flex-start;
+    align-self:center;
   }
   html body.iroha-modern #screen-exam #examVocabList :is(.exam-vocab-word,.iroha-photo3-vocab-word) {
     order:1;
@@ -1630,7 +1636,7 @@
   /* Keep grading colour/labels, one result divider, more Japanese text width. */
   html body.iroha-modern :is(#screen-exam,#screen-evening) .exam-question-card .exam-feedback {
     margin-top:var(--polish-section)!important;
-    padding:var(--polish-section) 0 0!important;
+    padding:14px!important;
   }
   html body.iroha-modern :is(#screen-exam,#screen-evening) .exam-question-card .exam-feedback .iroha-all-choice-meaning {
     border:0!important;
@@ -3056,5 +3062,31 @@ html body.iroha-modern :is(#screen-exam.exam-reading,#screen-evening.exam-readin
     font-size:var(--fs-caption)!important;
     font-weight:400!important;
     color:#6B6585!important;
+  }
+}
+@layer hand-controls {
+  /* 단어 카드: 바깥 틀을 없애 카드 안의 카드처럼 보이지 않게 */
+  html body.iroha-modern #screen-study main.rb-study-card:has(> .phone-scroll-body > .study-prompt) {
+    background:transparent!important;
+    border:0!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+  }
+  /* 문제 화면 피드백 상자 안쪽 여백 */
+  html body.iroha-modern :is(#screen-exam,#screen-evening) .exam-question-card .exam-feedback:is(.good,.bad) {
+    padding:14px!important;
+  }
+  /* 단어 카드 듣기 버튼: 아이콘과 글자 높이 맞춤 */
+  html body.iroha-modern :is(#screen-study,#screen-evening) .word-card-tools > .btn-speaker-study {
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:6px!important;
+    line-height:1!important;
+  }
+  html body.iroha-modern :is(#screen-study,#screen-evening) .word-card-tools > .btn-speaker-study svg {
+    flex:none!important;
+    vertical-align:middle!important;
+    margin:0!important;
   }
 }

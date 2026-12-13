@@ -20,7 +20,7 @@ const chev = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' 
 // 여러 화면에 같이 쓰이는 부품 묶음
 const BACK = '.btn-back,.exam-back,.transfer-back,.ct-back,.v5-back-control,.lib-ch-drawer-close,.mock-history-close,.ui-close,.home-choices-close';
 const PRI = '.ct-primary,.rm-primary,.transfer-primary,.ui-action-primary,.iroha-car-main,.iroha-car-queue-run,.iroha-next-study-action';
-const SEC = '.ct-secondary,.ct-flag,.transfer-secondary,.ui-action-secondary,.exam-btn:not(.primary),.rm-sheet-actions button:not(.rm-primary),.iroha-car-back,.iroha-car-translation,.iroha-show-listen-options,.backup-btn,.mastered-item button';
+const SEC = '.ct-secondary,.ct-flag,.transfer-secondary,.ui-action-secondary,.exam-btn:not(.primary),.rm-sheet-actions button:not(.rm-primary),.iroha-car-back,.iroha-car-controls>button,.iroha-car-translation,.iroha-show-listen-options,.backup-btn,.mastered-item button';
 const AUDIO = '.btn-speaker-study,.word-review-audio,.exam-replay,.exam-audio,.iroha-photo3-all-audio,.chat-play';
 const CHIP = '.iroha-settings-tab,.evening-scope-chip,.transfer-token,.ct-mini,.rm-seg button,.zh-ps-toggle,.iroha-car-seg button';
 const CHIP_ON = '.iroha-settings-tab[aria-selected="true"],.rm-seg button.on,.iroha-car-seg button[aria-pressed="true"],.iroha-car-seg button.active,.zh-ps-toggle[aria-pressed="true"]';

@@ -61,7 +61,7 @@
     const hasVisibleAnswer=answerId!==null&&answerId!==undefined&&option?.id!==null&&option?.id!==undefined;
     const right=hasVisibleAnswer?String(option.id)===String(answerId):sourceIndex===Number(question.correct);
     const chosen=selectedId!==null&&selectedId!==undefined&&option?.id!==null&&option?.id!==undefined&&String(option.id)===String(selectedId);
-    return '<div class="iroha-choice-row '+(right?'is-answer':'')+'"><span class="iroha-choice-letter">'+String.fromCharCode(65+displayIndex)+'.</span><div><div lang="ja">'+japaneseHtml+'</div><div class="iroha-choice-label">'+(ko?escape(ko):'선택지 뜻 미등록')+(right?' · 정답':'')+(chosen&&!right?' · 내 답':'')+'</div></div></div>';
+    return '<div class="iroha-choice-row '+(right?'is-answer':'')+'"><span class="iroha-choice-letter">'+String.fromCharCode(65+displayIndex)+'.</span><div><div lang="ja">'+japaneseHtml+'</div>'+(()=>{const label=[ko,right?'정답':(chosen&&!right)?'내 답':''].filter(Boolean).join(' · ');return label?'<div class="iroha-choice-label">'+escape(label)+'</div>':'';})()+'</div></div>';
   }).join('');
   const sentence=question.studyFull||question.full||'';
   return '<section class="iroha-all-choice-meaning" aria-label="지문과 전체 선택지 한국어 해석"><h3>지문·전체 선택지 해석</h3>'+

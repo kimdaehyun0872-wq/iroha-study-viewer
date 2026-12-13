@@ -6593,7 +6593,6 @@ h3,
     height: auto;
     -webkit-overflow-scrolling: touch;
     justify-content: flex-start;
-    scrollbar-gutter: stable;
   }
   html body #screen-exam.exam-learning-fit.active .exam-question-card {
     min-height: 0;
