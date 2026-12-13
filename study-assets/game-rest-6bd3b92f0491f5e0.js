@@ -90,6 +90,8 @@ ${SCR.slice(0,3).map(s => `${s} .study-disclosure>summary`).join(',')}{${title};
 /* 교재 */
 #screen-practice .iroha-choice-section,#screen-practice .iroha-choice-section.study-disclosure{background:none${I};border:0${I};border-radius:0${I};box-shadow:none${I};padding:0${I};margin:0 0 20px${I};overflow:visible${I}}
 #screen-practice .study-disclosure>summary{${title};font-size:1.1rem${I};padding:4px 2px 10px${I};cursor:pointer${I}}
+#screen-practice #studyMaterialsDetails>summary{pointer-events:none${I};cursor:default${I};list-style:none${I}}
+#screen-practice #studyMaterialsDetails>summary::after,#screen-practice #studyMaterialsDetails>summary::-webkit-details-marker{display:none${I};content:none${I}}
 #screen-practice .iroha-choice-heading h2{${title};font-size:1.1rem${I}}
 #screen-practice .iroha-choice-heading span{color:${C.sub}${I};font-weight:700${I}}
 #screen-practice .app-textbook-button{${primary};padding:14px 16px${I}}
@@ -138,6 +140,8 @@ ${SCR.slice(0,3).map(s => `${s} .study-disclosure>summary`).join(',')}{${title};
 #screen-library .list-table tr>td{background:transparent${I};border:0${I};border-radius:0${I};box-shadow:none${I}}
 #screen-library .list-table tr:hover td{background:transparent${I}}
 #screen-library :is(tr.lib-vocab-row,tr.lib-sentence-row,tr.dialogue-scene-row){${card};padding:14px 16px${I}}
+#screen-library tr.lib-vocab-row .lib-vocab-ja>.lib-resource-speech .lib-japanese-text{font-size:1.45rem${I};line-height:1.5${I};font-weight:700${I}}
+#screen-library tr.lib-vocab-row .lib-vocab-ja>.lib-resource-speech .lib-japanese-text rt{font-size:.5em${I};font-weight:500${I}}
 #screen-library tr.lib-section-row{background:none${I};border:0${I};box-shadow:none${I};padding:0 4px${I};margin:10px 0 0${I}}
 #screen-library tr.lib-section-row span{${title};color:${C.pur}${I};font-size:.98rem${I}}
 #screen-library :is(tr.lib-word-more,tr.lib-vocab-empty,tr.lib-empty-row){background:none${I};border:0${I};box-shadow:none${I};padding:0${I}}
@@ -161,6 +165,15 @@ ${SCR.slice(0,3).map(s => `${s} .study-disclosure>summary`).join(',')}{${title};
 :is(#screen-library,#screen-exam) :is(.lib-mask:not(.reveal),.exam-vocab-mask:not(.reveal))::after{color:${C.pur}${I};font-weight:800${I}}
 :is(#screen-library,#screen-exam) :is(.lib-mask.reveal,.exam-vocab-mask.reveal){background:${C.bg}${I};color:${C.ink}${I}}
 :is(#screen-library,#screen-exam) :is(.lib-mask.reveal,.exam-vocab-mask.reveal) span{color:${C.ink}${I}}
+#screen-library .chat-msg .chat-avatar{display:none${I}}
+:is(#iroha-voice-advanced,.iroha-question-review,.iroha-listening-other-choices,.ct-guide)>summary{display:flex${I};align-items:center${I};justify-content:space-between${I};gap:12px${I};list-style:none${I};min-height:44px${I};padding:10px 0${I};cursor:pointer${I};color:${C.pur}${I};font-weight:800${I};font-size:.92rem${I}}
+:is(#iroha-voice-advanced,.iroha-question-review,.iroha-listening-other-choices,.ct-guide)>summary::-webkit-details-marker{display:none${I}}
+:is(#iroha-voice-advanced,.iroha-question-review,.iroha-listening-other-choices,.ct-guide)>summary::after{content:""${I};flex:none${I};width:8px${I};height:8px${I};margin:0 6px 4px 0${I};border-right:2.5px solid currentColor${I};border-bottom:2.5px solid currentColor${I};transform:rotate(45deg)${I};transition:transform .2s${I}}
+:is(#iroha-voice-advanced,.iroha-question-review,.iroha-listening-other-choices,.ct-guide)[open]>summary::after{transform:rotate(-135deg)${I};margin:4px 6px 0 0${I}}
+#screen-library .chat-msg .chat-speaker{font-size:.78rem${I};font-weight:800${I};color:${C.sub}${I};margin:0 4px 4px${I}}
+#screen-library .chat-bubble .chat-meaning-mask{width:auto${I};min-height:32px${I};padding:4px 10px${I};margin-top:6px${I};border-radius:10px${I};font-size:.8rem${I};font-weight:700${I}}
+#screen-library .chat-bubble .chat-meaning-mask:not(.reveal){background:none${I};padding-left:0${I}}
+#screen-library .chat-bubble .chat-meaning-mask.reveal{width:100%${I};background:rgba(0,0,0,.04)${I};font-weight:600${I};font-size:.88rem${I}}
 
 /* 쓰임·비슷한 표현: 상자 대신 점선 아래 펼침 글 */
 :is(#screen-library .vocab-audit-cell){padding:0${I};background:none${I};border:0${I}}

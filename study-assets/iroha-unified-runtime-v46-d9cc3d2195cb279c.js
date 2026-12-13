@@ -218,7 +218,7 @@ if(n.set(t,(n.get(t)||0)+1),"word"===e.type){
 const t=i(e.k).replace(/\s+/g,"");
 s.has(t)||s.set(t,[]),s.get(t).push({ch:d,meaning:i(e.m),loc:l});
 }
-}}),[...n.entries()].filter(([,e])=>e>1).forEach(([e,t])=>o("DUPLICATE_MASTER",e,`동일 항목이 ${t}개 있습니다.`)),s.forEach((e,n)=>{!Array.isArray(e)||e.length<2||[...new Set(e.map(e=>e.meaning).filter(Boolean))].length<2||(WORD_SENSE_MEANING_EQUIVALENTS[n]&&e.every(e=>WORD_SENSE_MEANING_EQUIVALENTS[n].includes(e.meaning))?t.push({code:"APPROVED_SENSE_GLOSS_VARIANTS",location:n,message:`같은 학습 의미의 승인된 번역 표현 차이입니다. 복습 기록은 공유합니다: ${e.map(e=>`${e.ch}강 ${e.meaning}`).join(" / ")}` }):e.filter(e=>!WORD_SENSE_KEY_OVERRIDES[`${e.ch}|${n}`]).length?o("UNRESOLVED_WORD_SENSE",n,`같은 표제어에 다른 뜻이 있으나 의미 ID가 없습니다: ${e.map(e=>`${e.ch}강 ${e.meaning}`).join(" / ")}`):t.push({code:"RESOLVED_WORD_SENSE",location:n,message:`다의어 의미 ID 분리: ${e.map(e=>`${e.ch}강 ${e.meaning}`).join(" / ")}` }));}),(Array.isArray(CoreDB.grammar)?CoreDB.grammar:[]).forEach((e,t)=>{const n=`grammar[${t}]`,s=Number(e&&e.ch);(!Number.isInteger(s)||s<=0)&&o("INVALID_GRAMMAR_CHAPTER",n,"문법 ch가 올바르지 않습니다."),e&&i(e.title)&&i(e.content)||o("MISSING_GRAMMAR_FIELD",n,"title/content가 필요합니다.");}),(Array.isArray(CoreDB.dialogue)?CoreDB.dialogue:[]).forEach((e,t)=>{const n=`dialogue[${t}]`,s=Number(e&&e.ch);(!Number.isInteger(s)||s<=0)&&o("INVALID_DIALOGUE_CHAPTER",n,"회화 ch가 올바르지 않습니다."),e&&Array.isArray(e.lines)&&0!==e.lines.length||o("MISSING_DIALOGUE_LINES",n,"회화 lines가 비어 있습니다."),(e&&Array.isArray(e.lines)?e.lines:[]).forEach((e,t)=>{i(e&&e.j)&&i(e&&e.h)&&i(e&&e.m)||o("MISSING_DIALOGUE_FIELD",`${n}.lines[${t}]`,"j/h/m이 모두 필요합니다."),e&&i(e.h)&&a.test(i(e.h))&&o("KOREAN_IN_DIALOGUE_READING",`${n}.lines[${t}]`,"회화 h에는 한국어가 들어가면 안 됩니다.");});}),{ok:0===e.length,issueCount:e.length,warningCount:t.length,issues:e,warnings:t,stats:{chapters:CoreDB.chapters.length,maxChapter:CoreDB.chapters.length?Math.max(...CoreDB.chapters):0,master:Array.isArray(CoreDB.master)?CoreDB.master.length:0,words:Array.isArray(CoreDB.master)?CoreDB.master.filter(e=>e&&"word"===e.type).length:0,grammar:Array.isArray(CoreDB.grammar)?CoreDB.grammar.length:0,dialogue:Array.isArray(CoreDB.dialogue)?CoreDB.dialogue.length:0}};}
+}}),[...n.entries()].filter(([,e])=>e>1).forEach(([e,t])=>o("DUPLICATE_MASTER",e,`동일 항목이 ${t}개 있습니다.`)),s.forEach((e,n)=>{!Array.isArray(e)||e.length<2||[...new Set(e.map(e=>e.meaning).filter(Boolean))].length<2||(WORD_SENSE_MEANING_EQUIVALENTS[n]&&e.every(e=>WORD_SENSE_MEANING_EQUIVALENTS[n].includes(e.meaning))?t.push({code:"APPROVED_SENSE_GLOSS_VARIANTS",location:n,message:`같은 학습 의미의 승인된 번역 표현 차이입니다. 복습 기록은 공유합니다: ${e.map(e=>`${e.ch}장 ${e.meaning}`).join(" / ")}` }):e.filter(e=>!WORD_SENSE_KEY_OVERRIDES[`${e.ch}|${n}`]).length?o("UNRESOLVED_WORD_SENSE",n,`같은 표제어에 다른 뜻이 있으나 의미 ID가 없습니다: ${e.map(e=>`${e.ch}장 ${e.meaning}`).join(" / ")}`):t.push({code:"RESOLVED_WORD_SENSE",location:n,message:`다의어 의미 ID 분리: ${e.map(e=>`${e.ch}장 ${e.meaning}`).join(" / ")}` }));}),(Array.isArray(CoreDB.grammar)?CoreDB.grammar:[]).forEach((e,t)=>{const n=`grammar[${t}]`,s=Number(e&&e.ch);(!Number.isInteger(s)||s<=0)&&o("INVALID_GRAMMAR_CHAPTER",n,"문법 ch가 올바르지 않습니다."),e&&i(e.title)&&i(e.content)||o("MISSING_GRAMMAR_FIELD",n,"title/content가 필요합니다.");}),(Array.isArray(CoreDB.dialogue)?CoreDB.dialogue:[]).forEach((e,t)=>{const n=`dialogue[${t}]`,s=Number(e&&e.ch);(!Number.isInteger(s)||s<=0)&&o("INVALID_DIALOGUE_CHAPTER",n,"회화 ch가 올바르지 않습니다."),e&&Array.isArray(e.lines)&&0!==e.lines.length||o("MISSING_DIALOGUE_LINES",n,"회화 lines가 비어 있습니다."),(e&&Array.isArray(e.lines)?e.lines:[]).forEach((e,t)=>{i(e&&e.j)&&i(e&&e.h)&&i(e&&e.m)||o("MISSING_DIALOGUE_FIELD",`${n}.lines[${t}]`,"j/h/m이 모두 필요합니다."),e&&i(e.h)&&a.test(i(e.h))&&o("KOREAN_IN_DIALOGUE_READING",`${n}.lines[${t}]`,"회화 h에는 한국어가 들어가면 안 됩니다.");});}),{ok:0===e.length,issueCount:e.length,warningCount:t.length,issues:e,warnings:t,stats:{chapters:CoreDB.chapters.length,maxChapter:CoreDB.chapters.length?Math.max(...CoreDB.chapters):0,master:Array.isArray(CoreDB.master)?CoreDB.master.length:0,words:Array.isArray(CoreDB.master)?CoreDB.master.filter(e=>e&&"word"===e.type).length:0,grammar:Array.isArray(CoreDB.grammar)?CoreDB.grammar.length:0,dialogue:Array.isArray(CoreDB.dialogue)?CoreDB.dialogue.length:0}};}
 function createPuzzleBlocks(e){const t=(e=String(e).trim()).split(/\s+/).filter(e=>e.length>0);return t.length>=2?t:autoSplitJa(e);}
 function autoSplitJa(e){let t="";const n=e.match(/[。、！？!?]+$/);n&&(t=n[0],e=e.slice(0,-t.length));const s=["には","では","から","まで","より","ねん","がつ"],r=["は","が","を","に","で","へ","と","も","の","や","か"];let a=[],i="",o=0;for(;o<e.length;){
 let t=null;
@@ -433,6 +433,8 @@ if(/^[\u3400-\u9fff々]+$/u.test(source)&&alternatives.length>1&&alternatives.ev
 return '<ruby>'+escapeHTML(source)+'<rt>'+escapeHTML(alternatives.join('／'))+'</rt></ruby>';
 const compact=value=>hira(value).replace(/[\s\u3000。、，,.「」『』【】〔〕（）()［］\[\]・･！？!?：:；;…~～〜\-–—\/_＿]/g,'');
 const spoken=compact(supplied);
+// Spaces in the reading mark word breaks; prefer ruby that ends on one.
+const breaks=new Set();{let count=0;for(const c of supplied){if(/\s/u.test(c))breaks.add(count);else count+=compact(c).length;}}
 if(!spoken||spoken.length>900||source.length>750)
 return escapeHTML(source);
 const chunks=source.match(/\([ぁ-ゖァ-ヺー\s]*\)|（[ぁ-ゖァ-ヺー\s]*）|[\u3400-\u9fff々0-9０-９ヶヵゕゖ]+|[ぁ-ゖァ-ヺー]+|[A-Za-zＡ-Ｚａ-ｚ%％]+|[\s\S]/g)||[];
@@ -492,6 +494,11 @@ if(known&&known.size===1)
 cost+=known.has(slice)?-15:7;
 if(/[A-Za-z]/.test(slice))
 cost+=45;
+// A reading never begins with a small kana, a long mark or ん.
+if(/^[ぁぃぅぇぉっゃゅょゎゕゖーん]/u.test(slice))
+cost+=60;
+if(/^\s/u.test(segments[i+1]?.text||'')&&breaks.has(pos+length))
+cost-=6;
 }
 else if(seg.norm&&slice===seg.norm)
 cost-=8;
@@ -668,7 +675,7 @@ const n=t.ex_j||t.k||"";
 y(t,`sentence|${e(n)}`),u(t,[t.ex_j,t.k,t.h]);
 }
 else
-t.studyId=t.studyId||`st-${t.contentId}`,u(t,[t.k,t.h,t.m]);}),(CoreDB.dialogue||[]).forEach(t=>{[(t.lines||[]).map(e=>`${e.speaker?e.speaker+"：":""}${String(e.j||"").trim()}`).join("\n"),(t.lines||[]).map(e=>String(e.j||"").trim()).join("\n")].forEach(n=>{const s=e(n);s&&c.set(s,t);}),s.set(t.sceneId,`${Number(t.ch)||0}강 회화`),(t.lines||[]).forEach(n=>{y(n,`dialogue|${e(n.j)}`),n.ch=Number(n.ch)||Number(t.ch)||0,u(n,[n.j,n.h,n.m]);});}),(CoreDB.sentences||[]).forEach(t=>{const n=(r.get(`${Number(t.ch)||0}|${e(t.j)}`)||[])[0];n&&(t.contentId=n.contentId,t.studyId=n.studyId);});const f=(e,t=0)=>Array.isArray(e)&&e.length?e.find(e=>Number(e.ch)===Number(t))||e[0]:null,b=(t,n=0)=>{const s=e(t);return f(i.get(`${Number(n)||0}|${s}`),n)||f(o.get(s),n);},w=r=>{const a=Number(r&&(r.ch||r.raw&&r.raw.ch))||0,i=String(r&&(r.full||r.j||r.q||r.target||r.a)||"unknown"),o=`dyn-c${t(a,2)}-${n(`${r&&(r._qmode||r.type)||"x"}|${e(i)}`)}`,c={contentId:o,studyId:`st-${o}`,ch:a,_dynamic:!0};return s.set(o,i||o),s.set(c.studyId,i||c.studyId),c;},v=t=>{if(!t||"object"!=typeof t)
+t.studyId=t.studyId||`st-${t.contentId}`,u(t,[t.k,t.h,t.m]);}),(CoreDB.dialogue||[]).forEach(t=>{[(t.lines||[]).map(e=>`${e.speaker?e.speaker+"：":""}${String(e.j||"").trim()}`).join("\n"),(t.lines||[]).map(e=>String(e.j||"").trim()).join("\n")].forEach(n=>{const s=e(n);s&&c.set(s,t);}),s.set(t.sceneId,`${Number(t.ch)||0}장 회화`),(t.lines||[]).forEach(n=>{y(n,`dialogue|${e(n.j)}`),n.ch=Number(n.ch)||Number(t.ch)||0,u(n,[n.j,n.h,n.m]);});}),(CoreDB.sentences||[]).forEach(t=>{const n=(r.get(`${Number(t.ch)||0}|${e(t.j)}`)||[])[0];n&&(t.contentId=n.contentId,t.studyId=n.studyId);});const f=(e,t=0)=>Array.isArray(e)&&e.length?e.find(e=>Number(e.ch)===Number(t))||e[0]:null,b=(t,n=0)=>{const s=e(t);return f(i.get(`${Number(n)||0}|${s}`),n)||f(o.get(s),n);},w=r=>{const a=Number(r&&(r.ch||r.raw&&r.raw.ch))||0,i=String(r&&(r.full||r.j||r.q||r.target||r.a)||"unknown"),o=`dyn-c${t(a,2)}-${n(`${r&&(r._qmode||r.type)||"x"}|${e(i)}`)}`,c={contentId:o,studyId:`st-${o}`,ch:a,_dynamic:!0};return s.set(o,i||o),s.set(c.studyId,i||c.studyId),c;},v=t=>{if(!t||"object"!=typeof t)
 return w(t);const n=t.raw&&"object"==typeof t.raw?t.raw:t;if(t.contentId||n.contentId)
 return{contentId:t.contentId||n.contentId,studyId:t.studyId||n.studyId||`st-${t.contentId||n.contentId}`,ch:Number(t.ch||n.ch)||0,sceneId:t.sceneId||n.sceneId||""};const s=Number(t.ch||n.ch)||0,i=String(t._qmode||t.type||"");if("word"===t.type||"conj"===t.type||"conj"===i){
 const e=b(t.q||t.k||n.k,s);
@@ -900,7 +907,7 @@ throw new Error("학습 기록을 읽지 못했어요. 다시 시도해 주세�
 class ListeningManager{
 constructor(e){this.app=e,this.state=null;}
 loadListening(){this.app.stopAllAudio();const e=this.state;if(!e||e.idx>=e.queue.length)
-return void this.finishListening();const t=e.queue[e.idx];this.app.noteServed(t,"listen"),e.answered=!1,document.getElementById("screen-listening").classList.remove("answered"),document.getElementById("listenProgress").textContent=e.mock?`JPT형 청해 · ${e.idx+1} / ${e.queue.length}` :`${e.idx+1} / ${e.queue.length}${t.ch?" · "+t.ch+"강":""}`,document.getElementById("listenScore").textContent=e.mock?`응답 ${e.idx}/${e.queue.length}` :`정답 ${e.correct}`,document.getElementById("listenProgFill").style.width=e.idx/ e.queue.length*100+"%",document.getElementById("listenScript").style.display="none",document.getElementById("listenNext").style.display="none",document.querySelectorAll(".listen-speed button").forEach(t=>{t.classList.toggle("active",Math.abs(parseFloat(t.dataset.rate)-e.rate)<0.01);});const n=this.app.pickMeaningDistractors(t.m,(e.optionRows||[]).filter(e=>e.m!==t.m),3,{source:t,mode:e.mock?"mock-listen":"listen"}),s=this.app.shuffle([t.m,...n]),r=document.getElementById("listenOptions");r.innerHTML="",s.forEach(e=>{const t=document.createElement("button");t.type="button",t.className="listen-opt",t.textContent=e,t._listenValue=e,t.onclick=()=>this.answerListening(t,e),r.appendChild(t);});const a=e.idx;this._playTimer=setTimeout(()=>{this.state===e&&e.idx===a&&!e.answered&&!document.hidden&&document.getElementById("screen-listening")?.classList.contains("active")&&this.playListening();},3000);}
+return void this.finishListening();const t=e.queue[e.idx];this.app.noteServed(t,"listen"),e.answered=!1,document.getElementById("screen-listening").classList.remove("answered"),document.getElementById("listenProgress").textContent=e.mock?`JPT형 청해 · ${e.idx+1} / ${e.queue.length}` :`${e.idx+1} / ${e.queue.length}${t.ch?" · "+t.ch+"장":""}`,document.getElementById("listenScore").textContent=e.mock?`응답 ${e.idx}/${e.queue.length}` :`정답 ${e.correct}`,document.getElementById("listenProgFill").style.width=e.idx/ e.queue.length*100+"%",document.getElementById("listenScript").style.display="none",document.getElementById("listenNext").style.display="none",document.querySelectorAll(".listen-speed button").forEach(t=>{t.classList.toggle("active",Math.abs(parseFloat(t.dataset.rate)-e.rate)<0.01);});const n=this.app.pickMeaningDistractors(t.m,(e.optionRows||[]).filter(e=>e.m!==t.m),3,{source:t,mode:e.mock?"mock-listen":"listen"}),s=this.app.shuffle([t.m,...n]),r=document.getElementById("listenOptions");r.innerHTML="",s.forEach(e=>{const t=document.createElement("button");t.type="button",t.className="listen-opt",t.textContent=e,t._listenValue=e,t.onclick=()=>this.answerListening(t,e),r.appendChild(t);});const a=e.idx;this._playTimer=setTimeout(()=>{this.state===e&&e.idx===a&&!e.answered&&!document.hidden&&document.getElementById("screen-listening")?.classList.contains("active")&&this.playListening();},3000);}
 playListening(){clearTimeout(this._playTimer),clearTimeout(this._answerTTSTimer);const e=this.state;return!document.hidden&&document.getElementById("screen-listening")?.classList.contains("active")&&e&&e.queue[e.idx]?this.app.media.speak(e.queue[e.idx].h||e.queue[e.idx].j,e.rate):Promise.resolve({ok:!1,reason:"inactive"});}
 setListeningRate(e){if(this.state){
 this.state.rate=e;
@@ -1553,7 +1560,7 @@ showMastered(){
 const $data=this.data;
 const $platform=this.platform;
 const e=$platform.document.getElementById("mastered-modal"),t=$platform.document.getElementById("masteredChapterSelect");if(!e||!t)
-return;t.options.length||(t.innerHTML="<option value=\"all\">모든 장</option>"+$data.CoreDB.chapters.map(e=>`<option value="${e}">${e}강</option>`).join(""));const n=null==this.context.masteredChapterFilter?"all":String(this.context.masteredChapterFilter);[...t.options].some(e=>e.value===n)?t.value=n:(this.context.masteredChapterFilter="all",t.value="all"),this.actions.renderMasteredList(),this.actions.syncFuriganaUI(),"flex"!==e.style.display&&this.actions.pushNav(),e.style.display="flex";}
+return;t.options.length||(t.innerHTML="<option value=\"all\">모든 장</option>"+$data.CoreDB.chapters.map(e=>`<option value="${e}">${e}장</option>`).join(""));const n=null==this.context.masteredChapterFilter?"all":String(this.context.masteredChapterFilter);[...t.options].some(e=>e.value===n)?t.value=n:(this.context.masteredChapterFilter="all",t.value="all"),this.actions.renderMasteredList(),this.actions.syncFuriganaUI(),"flex"!==e.style.display&&this.actions.pushNav(),e.style.display="flex";}
 setMasteredChapter(e){this.context.masteredChapterFilter="all"===e?"all":Number(e),this.actions.renderMasteredList();}
 renderMasteredList(){
 const $data=this.data;
@@ -1561,9 +1568,9 @@ const $platform=this.platform;
 const e=$platform.document.getElementById("mastered-list"),t=$platform.document.getElementById("masteredFilterCount");if(!e)
 return;const n=null==this.context.masteredChapterFilter?"all":this.context.masteredChapterFilter,s=("all"===n?[...new Map(this.actions._rbCombinedWords().concat(this.actions.getUnifiedPool($data.CoreDB.chapters).filter(e=>"word"!==e.type)).map(e=>[this.actions.getItemKey(e,"srs"),e])).values()]:this.actions.getUnifiedPool([Number(n)])).filter(e=>{if("all"!==n&&Number(e.ch)!==Number(n))
 return!1;const t=this.context.srs.data[(0,$data.getSRSKey)(e,"srs")];return!(!t||!this.context.srs.isMastered(t));}).sort((e,t)=>(Number(e.ch)||0)-(Number(t.ch)||0)||String(e.q).localeCompare(String(t.q),"ja"));if(t&&(t.textContent=`${s.length}개`),!s.length){
-const t="all"===n?"모든 장":`${n}강`;
+const t="all"===n?"모든 장":`${n}장`;
 return void(e.innerHTML=`<div class="mastered-empty">${(0,$data.escapeHTML)(t)}에는 아직 장기 기억 항목이 없습니다.<br>복습을 이어가면 이곳에 쌓여요.</div>`);
-}const r={word:"단어",sentence:"예문",dialogue:"회화"};e.innerHTML="",s.forEach(t=>{const n=$platform.document.createElement("div");n.className="mastered-item";const s=$platform.document.createElement("div");s.className="mastered-item-copy";const a=$platform.document.createElement("span");a.className="mastered-item-meta",a.textContent=`${t.ch||"-"}강 · ${r[t.type]||t.type||"학습"}`;const i=$platform.document.createElement("div");i.className="mastered-item-ja",i.innerHTML=(0,$data.furigana)(t.q,t.h);const o=$platform.document.createElement("div");o.className="mastered-item-mean",o.textContent=t.a||t.m||"",s.append(a,i,o);const c=$platform.document.createElement("button");c.type="button",c.textContent="복습으로",c.onclick=()=>this.actions.cancelMastered((0,$data.getSRSKey)(t,"srs")),n.append(s,c),e.appendChild(n);}),this.actions.syncFuriganaUI();}
+}const r={word:"단어",sentence:"예문",dialogue:"회화"};e.innerHTML="",s.forEach(t=>{const n=$platform.document.createElement("div");n.className="mastered-item";const s=$platform.document.createElement("div");s.className="mastered-item-copy";const a=$platform.document.createElement("span");a.className="mastered-item-meta",a.textContent=`${t.ch||"-"}장 · ${r[t.type]||t.type||"학습"}`;const i=$platform.document.createElement("div");i.className="mastered-item-ja",i.innerHTML=(0,$data.furigana)(t.q,t.h);const o=$platform.document.createElement("div");o.className="mastered-item-mean",o.textContent=t.a||t.m||"",s.append(a,i,o);const c=$platform.document.createElement("button");c.type="button",c.textContent="복습으로",c.onclick=()=>this.actions.cancelMastered((0,$data.getSRSKey)(t,"srs")),n.append(s,c),e.appendChild(n);}),this.actions.syncFuriganaUI();}
 cancelMastered(e){
 const $data=this.data;
 const $platform=this.platform;
@@ -1699,7 +1706,7 @@ r.innerHTML=Object.entries(e.breakdown||{}).filter(([,e])=>e&&e.total>0).map(([e
 const t=Array.isArray(e.wrongItems)?e.wrongItems:[],n=Math.max(0,(Number(e.total)||0)-(Number(e.correct)||0));
 if(t.length||0!==n){
 if(t.length){
-const e=t.slice(0,3).map(e=>`${e.ch?e.ch+"강 · ":""}${e.q}`).join(" / ");
+const e=t.slice(0,3).map(e=>`${e.ch?e.ch+"장 · ":""}${e.q}`).join(" / ");
 i.innerHTML=`<b>틀린 문제 ${t.length}개</b><span>${(0,$data.escapeHTML)(e)}${t.length>3?` · 외 ${t.length-3}개` :""}</span>`;
 }
 else
@@ -1820,7 +1827,7 @@ _presentStudyFrame(t,s,r){
 const $data=this.data;
 const $platform=this.platform;
 const i=this.actions.itemChapter(t);
-$platform.document.getElementById("studyProgress").innerText=r?`JPT형 · ${this.context.state.idx+1} / ${this.context.state.queue.length}` :`${this.context.state.idx+1} / ${this.context.state.queue.length}${i?" · "+i+"강":""}`,$platform.clearTimeout(this.context._progressTimer);
+$platform.document.getElementById("studyProgress").innerText=r?`JPT형 · ${this.context.state.idx+1} / ${this.context.state.queue.length}` :`${this.context.state.idx+1} / ${this.context.state.queue.length}${i?" · "+i+"장":""}`,$platform.clearTimeout(this.context._progressTimer);
 const o=this.context.state.idx,c=o/ Math.max(1,this.context.state.queue.length)*100;
 this.context.state.progressPct=Math.max(this.context.state.progressPct||0,c),this.context._progressTimer=$platform.setTimeout(()=>{this.context.state.idx===o&&($platform.document.getElementById("studyProgFill").style.width=`${this.context.state.progressPct}%`);},40),$platform.document.getElementById("btnSpeaker").style.display="flex",$platform.clearTimeout(this.context._optHideTimer),this.context.media&&this.context.media.stop();
 const l=$platform.document.querySelector("#screen-study .study-box");
@@ -2473,7 +2480,7 @@ if(e!=="vocab"){
  status.textContent="자료를 불러오는 중";
  const current=()=>this._libraryRenderId===renderId&&page.classList.contains("active");
  const retryCount=this._libraryDetailsRetry||0;
- import(new URL("./study-library-details.js?v=20261212c",document.baseURI).href+(retryCount?"&retry="+retryCount:""))
+ import(new URL("./study-library-details.js?v=20261213a",document.baseURI).href+(retryCount?"&retry="+retryCount:""))
   .then(module=>{if(current())module.renderLibraryDetails(e,this);})
   .catch(()=>{
    if(!current())return;
@@ -4821,7 +4828,7 @@ return null==n?t:n;
 }
 catch{
 return t;
-}},r=(e,t)=>safeStorageSet(e,JSON.stringify(t)),a=e=>[...new Set((e||[]).map(String).filter(Boolean))],i=()=>{const e=new Date;return`${e.getFullYear()}-${String(e.getMonth()+1).padStart(2,"0")}-${String(e.getDate()).padStart(2,"0")}`;},o=(e,t)=>{const n=document.getElementById(e);n&&(n.textContent=String(t));};void 0!==IROHA_BACKUP_JSON_KEYS&&Object.values(t).forEach(e=>IROHA_BACKUP_JSON_KEYS.add(e)),(e["syncTopNav"]=function(e){const t={zen:["학습","오늘"],practice:["학습","선택 학습"]}[e];t&&(o("topNavKicker",t[0]),o("topNavTitle",t[1]));}),(e["updateDashboard"]=function(){const e=document.getElementById("screen-zen");e&&e.classList.contains("active")&&this.renderZenHome();}),(e["_rbCoreWordItems"]=function(){const e=[],t=new Set,n=(void 0!==IROHA_IDENTITY&&IROHA_IDENTITY.allCoreItems?IROHA_IDENTITY.allCoreItems():[])||[];for(const s of n){
+}},r=(e,t)=>safeStorageSet(e,JSON.stringify(t)),a=e=>[...new Set((e||[]).map(String).filter(Boolean))],i=()=>{const e=new Date;return`${e.getFullYear()}-${String(e.getMonth()+1).padStart(2,"0")}-${String(e.getDate()).padStart(2,"0")}`;},o=(e,t)=>{const n=document.getElementById(e);n&&(n.textContent=String(t));};void 0!==IROHA_BACKUP_JSON_KEYS&&Object.values(t).forEach(e=>IROHA_BACKUP_JSON_KEYS.add(e)),(e["syncTopNav"]=function(e){const t={zen:["학습","오늘"],practice:["학습","교재·자료"]}[e];t&&(o("topNavKicker",t[0]),o("topNavTitle",t[1]));}),(e["updateDashboard"]=function(){const e=document.getElementById("screen-zen");e&&e.classList.contains("active")&&this.renderZenHome();}),(e["_rbCoreWordItems"]=function(){const e=[],t=new Set,n=(void 0!==IROHA_IDENTITY&&IROHA_IDENTITY.allCoreItems?IROHA_IDENTITY.allCoreItems():[])||[];for(const s of n){
 if(!s||"word"!==s.type)
 continue;
 const n=String(s.k||s.q||"").trim(),r=String(s.m||s.a||"").trim();
@@ -6520,7 +6527,7 @@ else{
 const e=this._rbCombinedWords().find(e=>e.q===n);
 e&&(t=this.getItemKey(e,"srs"));
 }
-}const n=this.srs.data[t];return n?this.srs.isMastered(n)?{level:3,label:"記憶 · 장기",cls:"mem-mastered"}:(Number(n.interval)||0)>=5||(Number(n.reps)||0)>=3?{level:2,label:"定着 · 정착",cls:"mem-settling"}:{level:1,label:"学習 · 학습",cls:"mem-learning"}:{level:0,label:"初見 · 처음",cls:"mem-new"};}),(n["getStudySummary"]=function(){return IROHA_HOME_V17.summary(this);}),e.exam){
+}const n=this.srs.data[t];return n?this.srs.isMastered(n)?{level:3,label:"장기 기억",cls:"mem-mastered"}:(Number(n.interval)||0)>=5||(Number(n.reps)||0)>=3?{level:2,label:"정착",cls:"mem-settling"}:{level:1,label:"학습 중",cls:"mem-learning"}:{level:0,label:"처음",cls:"mem-new"};}),(n["getStudySummary"]=function(){return IROHA_HOME_V17.summary(this);}),e.exam){
 const t=e.exam;
 }window.IROHA_BUILD_INFO=Object.freeze({...window.IROHA_BUILD_INFO,targetScore:550}),document.title="일본어 학습";})(),(()=>{
 "use strict";
@@ -6579,7 +6586,7 @@ const t=document.querySelector("#screen-zen .rb-home"),n=t?.querySelector(".rb-s
 return;n.querySelector(".rb-section-title").querySelector("h2").textContent="선택 학습";const r=Object.getPrototypeOf(e),a=r.switchTab;(IROHA_COMMANDS.register(r,"switchTab","feature:126-callexpression.js:173",function(e){
 const t=(a.apply(this,arguments));if("practice"===e){
 const e=document.getElementById("topNavTitle");
-e&&(e.textContent="선택 학습");
+e&&(e.textContent="교재·자료");
 }return t;},undefined,{name:"",length:1}));void function(){const e=t.querySelector(".rb-daily-panel:not(.rb-exam-panel) .rb-task-list"),n=document.getElementById("irohaMainWrongCard");n&&n.parentElement!==e&&e.appendChild(n);const s=t.querySelector(".rb-exam-panel");s&&(s.hidden=!0);}();})(),(()=>{const e=document.createElement("div");e.className="iroha-menu-note",e.innerHTML="<b lang=\"ja\">毎日、少しずつ。</b><small>하루 한 걸음, 일본어.</small>",document.getElementById("irohaMenuDrawer")?.appendChild(e);})(),(()=>{
 "use strict";
 const e=window.app;

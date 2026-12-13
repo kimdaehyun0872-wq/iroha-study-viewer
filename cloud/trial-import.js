@@ -84,8 +84,8 @@ export function installTrialImport(store) {
  let busy = false;
  function build() {
   const g = document.createElement('div');
-  g.className = 'set-group'; g.id = 'irohaTrialImportGroup';
-  g.innerHTML = '<div class="set-group-title">실제 앱 기록 불러오기</div>'
+  g.className = 'backup-section'; g.id = 'irohaTrialImportGroup';
+  g.innerHTML = '<h3>실제 앱 기록 불러오기</h3>'
    + '<p class="backup-note">실제 앱에서 받은 전체 백업 파일을 고르면 그 기록이 시험판에 복사돼요.</p>'
    + '<label class="backup-btn">백업 파일 고르기<input type="file" accept="application/json,.json"></label>'
    + '<p class="backup-status" role="status"></p>';
@@ -108,7 +108,7 @@ export function installTrialImport(store) {
   return g;
  }
  function place() {
-  const area = document.getElementById('settingsArea');
+  const area = document.getElementById('iroha-settings-panel-data');
   if (!area || document.getElementById('irohaTrialImportGroup')) return;
   const backup = document.getElementById('irohaBackupGroup');
   if (backup) backup.after(build()); else area.append(build());

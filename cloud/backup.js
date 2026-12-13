@@ -49,6 +49,9 @@ export async function collectBackup(store, progress = () => {}) {
 export function installBackup(store) {
  // 설정의 백업 칸과, 같은 클래스를 쓰는 다른 칸(시험판 불러오기)이 함께 쓴다.
  const CSS = `
+.backup-section{margin:18px 0 0;padding:16px 0 0;border-top:1px solid ${C.line}}
+.backup-section h3{margin:0;color:${C.ink};font-size:1rem;font-weight:800;line-height:1.4}
+.backup-section .backup-btn{width:100%;margin-top:10px}
 .set-group .backup-note{margin:4px 0 0;color:${C.sub};font-size:.875rem;line-height:1.6;word-break:keep-all}
 ${buttonCSS('.set-group .backup-btn', '.set-group .backup-btn.ghost')}
 .set-group .backup-btn input{position:absolute;opacity:0;width:1px;height:1px}
@@ -58,9 +61,9 @@ ${buttonCSS('.set-group .backup-btn', '.set-group .backup-btn.ghost')}
 `;
  let busy = false;
  function build() {
-  const g = document.createElement('div');
-  g.className = 'set-group'; g.id = 'irohaBackupGroup';
-  g.innerHTML = '<div class="set-group-title">기록 백업</div>'
+  const g = document.createElement('section');
+  g.className = 'backup-section'; g.id = 'irohaBackupGroup';
+  g.innerHTML = '<h3>기록 백업</h3>'
    + '<p class="backup-note">학습 기록 전체를 파일 하나로 받아요. 약 30MB라 와이파이에서 받는 게 좋아요.</p>'
    + '<button type="button" class="backup-btn">전체 백업 파일 받기</button>'
    + '<p class="backup-status" role="status"></p>';
@@ -86,7 +89,8 @@ ${buttonCSS('.set-group .backup-btn', '.set-group .backup-btn.ghost')}
   return g;
  }
  function place() {
-  const area = document.getElementById('settingsArea');
+  // 설정의 '기록' 탭 안에 둔다. 탭이 아직 없으면 생길 때 다시 시도한다.
+  const area = document.getElementById('iroha-settings-panel-data');
   if (!area || document.getElementById('irohaBackupGroup')) return;
   if (!document.getElementById('irohaBackupStyle')) {
    const s = document.createElement('style'); s.id = 'irohaBackupStyle'; s.textContent = CSS; document.head.append(s);

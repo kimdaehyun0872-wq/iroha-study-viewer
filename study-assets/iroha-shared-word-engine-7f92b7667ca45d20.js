@@ -179,7 +179,7 @@ if(reading)reading.style.display='none';
 function wordCardPresentation(model,{revealed=false,reversed=false,strictReading=false,choice=false}={}){
  const surface=window.IROHA_WORD_ENGINE.face(model,revealed,!strictReading&&!reversed&&!revealed);
  const instruction=reversed?'표기·읽기를 떠올리세요.':strictReading?'읽기·뜻을 모두 떠올리세요.':choice?'뜻을 떠올리고 보기를 고르세요.':'뜻을 떠올리세요.';
- const gradeGuide=strictReading||reversed?'답을 보기 전에 모두 떠올렸을 때만 ‘알았음’.':'답을 보기 전에 떠올렸으면 ‘알았음’, 아니면 ‘몰랐음’.';
+ const gradeGuide=strictReading||reversed?'답을 보기 전에 모두 떠올렸을 때만 ‘혼자 떠올림’.':'답을 보기 전에 떠올렸으면 ‘혼자 떠올림’, 아니면 ‘모름’.';
  return {surface,instruction,gradeGuide};
 }
 function reverseAnswer(written,reading){

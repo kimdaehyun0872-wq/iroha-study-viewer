@@ -335,7 +335,7 @@ function renderHub() {
  session = null;
  const s = state(), d = s.day, need = needToUnlock(), lap = lapDone();
  const status = lap ? '<b>복습 모드</b>, 한 바퀴 완료! 틀린 문제와 헷갈린 문제 위주로 나와요.'
-  : `<b>${NUM[s.u - 1]} ${BANK.topics[s.u - 1]}</b> 진행 중, 한 바퀴 진행 중`;
+  : `지금 주제: <b>${NUM[s.u - 1]} ${BANK.topics[s.u - 1]}</b>`;
  let unlockLine = '';
  if (need) {
   const parts = [];
@@ -361,7 +361,7 @@ function renderHub() {
  </section>
  <h3 class="ct-h">주제 (순서대로 열려요)</h3>
  <ol class="ct-topics">${topics}</ol>
- <details class="ct-card ct-guide" open>
+ <details class="ct-card ct-guide">
   <summary>이렇게 진행돼요</summary>
   <ul>
    <li><b>하루 ${DAILY}문제</b>가 나와요. 다 풀면 '오늘' 화면에 ✓ 완료로 표시돼요. 여유 있는 날은 <b>더 풀기</b>로 ${DAILY}문제를 더 풀 수 있어요. 더 풀기는 <b>하루 1번</b>까지예요 (하루 최대 ${DAILY * 2}문제).</li>
@@ -376,7 +376,6 @@ function renderHub() {
    <li>맞혔어도 찍어서 맞혔다면 <b>'헷갈렸어요'</b>를 눌러 두세요. 다음 날 다시 나오고, 위 버튼으로 모아서 풀 수 있어요.</li>
    <li>6개 주제를 한 바퀴 다 풀면 <b>복습 모드</b>로 바뀌어 약한 문제 위주로 나와요.</li>
    <li>기록은 다른 학습 기록과 함께 자동 저장돼요. 문제는 소리 없이 글자로만 나와요.</li>
-    <li>이 화면도 다른 학습 화면과 같은 너비(최대 720px), 같은 좌우 여백, 같은 위쪽 줄(뒤로 · 제목 · 읽는 법)과 같은 아래 버튼 모양을 써요. 문제, 하루 분량, 기록 방식은 그대로예요.</li>
   </ul>
  </details>`, 'close');
 }

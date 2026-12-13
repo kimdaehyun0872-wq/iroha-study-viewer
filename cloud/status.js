@@ -55,12 +55,12 @@ export function installStatus(store, tools = {}) {
  function paint() {
   [state, why] = judge();
   if (state === 'ok' && store.state?.head?.savedAt) lastSaved = store.state.head.savedAt;
-  const label = state === 'ok' ? 'DB 정상' : state === 'busy' ? (why === '연결 중' ? 'DB 연결 중' : '저장 중') : 'DB 오류';
+  const label = state === 'ok' ? '저장됨' : state === 'busy' ? why : '저장 안 됨';
   // Touch the DOM only on change: the page watches its own mutations.
   if (light.dataset.s !== state) light.dataset.s = state;
   const span = light.querySelector('span');
   if (span.textContent !== label) span.textContent = label;
-  if (light.getAttribute('aria-label') !== 'DB 상태: ' + why) light.setAttribute('aria-label', 'DB 상태: ' + why);
+  if (light.getAttribute('aria-label') !== '기록 저장 상태: ' + why) light.setAttribute('aria-label', '기록 저장 상태: ' + why);
   if (!info.hidden) fill();
  }
  function fill() {
@@ -71,7 +71,7 @@ export function installStatus(store, tools = {}) {
   if (tools.restore && !restoreHost.isConnected) { info.append(restoreHost); renderRestore(); }
   top.replaceChildren();
   const title = document.createElement('b');
-  title.textContent = state === 'bad' ? '● ' + why : state === 'ok' ? '● DB 정상 연결' : '● ' + why;
+  title.textContent = state === 'bad' ? '● ' + why : state === 'ok' ? '● 기록이 잘 저장되고 있어요' : '● ' + why;
   title.style.color = state === 'bad' ? C.warn : state === 'ok' ? C.teal : C.purple;
   const dl = document.createElement('dl');
   const rows = [

@@ -5,11 +5,11 @@ import {CloudStore, sha256} from './store.js?v=20261206m';
 import {installApi} from './api.js?v=20261206m';
 import {installRuntime} from './runtime.js?v=20261210v';
 import {captureDocumentWrite} from './mount.js?v=20261206m';
-import {installStatus} from './status.js?v=20261212b';
+import {installStatus} from './status.js?v=20261213a';
 import './stamp.js?v=20261206m';
 import {installCompact} from './compact.js?v=20261206m';
-import {installBackup} from './backup.js?v=20261212b';
-import {readBackup, copyBackup, installTrialImport} from './trial-import.js?v=20261212c';
+import {installBackup} from './backup.js?v=20261213a';
+import {readBackup, copyBackup, installTrialImport} from './trial-import.js?v=20261213a';
 import {pruneArchives} from './prune.js?v=20261211a';
 import {canonical, syncKey} from '../study-sync-shared.js';
 

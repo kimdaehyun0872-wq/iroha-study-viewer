@@ -903,7 +903,7 @@ function render() {
   if (!rootEl) {
    rootEl = document.createElement('div'); rootEl.id = 'rmRoot';
    rootEl.innerHTML = `<div id="rmHead"></div><div class="rm-list" id="rmList"></div><button type="button" id="rmNext"></button><p id="rmStamp"></p>
-    <section class="rm-card" id="rmNew"><div class="rm-card-h"><h3>신규</h3><small>로드맵, 도장과 따로</small></div><div class="rm-list"></div></section>
+    <section class="rm-card" id="rmNew"><div class="rm-card-h"><h3>신규</h3></div><div class="rm-list"></div></section>
     <details class="rm-card" id="rmAll"><summary class="rm-card-h"><h3>전체 학습</h3></summary><div class="rm-list"></div><div id="rmHelpBox"></div></details>
     <section class="rm-card" id="rmWeek"><div class="rm-card-h"><h3>이번 주</h3><small>최근 7일</small></div><div id="rmWeekBody"></div></section>`;
    rootEl.addEventListener('click', e => {

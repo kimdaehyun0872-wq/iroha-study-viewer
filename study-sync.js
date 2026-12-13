@@ -11,8 +11,8 @@ const canApply=()=>{
 };
 function current(){if(isBusy())throw Error('학습 기록 저장 상태를 확인해 주세요.');return syncedSnapshot(app().backup.captureStorageSnapshot())}
 let meta=null,base={},ready=false,busy=false,dirty=false,epoch=0,scheduled=null,queued=false,applyingRemote=false,lastCheck=0,nextAllowed=0,retryDelay=1000,pending=null,remoteChanged=false,card=null,state='connecting',stateMessage='',pendingEntry=null,notice=null,noticeTimer=null,dirtySince=0,readingStatus=null;
-const text={empty:'DB 연결',connecting:'연결 중',syncing:'DB 연결',synced:'DB 저장 완료',offline:'오프라인',pending:'저장 대기',newer:'최신 DB 기록 대기',conflict:'기록 확인 필요',blocked:'기록 확인 필요',error:'연결 확인 필요'};
-const dateText=value=>value?new Date(value).toLocaleString('ko-KR',{dateStyle:'short',timeStyle:'short'}):'기록 없음';
+const text={empty:'연결 전',connecting:'연결 중',syncing:'저장 중',synced:'저장됨',offline:'오프라인',pending:'저장 대기',newer:'새 기록 있음',conflict:'기록 확인 필요',blocked:'기록 확인 필요',error:'연결 확인 필요'};
+const dateText=value=>value?new Date(value).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'}):'기록 없음';
 const request=(query='',options={},keepalive=false)=>dbRequest(fetch.bind(window),query,{...options,...(keepalive&&(options.body==null||typeof options.body==='string'&&new TextEncoder().encode(options.body).length<58000)?{keepalive:true}:{})});
 function readingBlock(){
  if(!navigator.onLine||state==='offline')return {message:'연결이 끊겼어요. 인터넷에 연결하면 답안을 제출할 수 있어요.',retry:true};
@@ -110,8 +110,8 @@ function setState(next,msg=''){
   card.querySelector('.sync-head').hidden=false;
   card.querySelector('.sync-description').hidden=false;
   const retry=card.querySelector('[data-sync="now"]');if(retry)retry.hidden=!['error','blocked','offline','pending','newer'].includes(next);
-  const time=meta?.savedAt?'마지막 DB 저장 '+dateText(meta.savedAt):'아직 서버에 저장된 학습 기록이 없어요.';
-  const backend=meta?.storage==='d1'?' · '+(!meta.baseRevision?'DB 연결':meta.backupReady===false?'DB 저장 · 복구 사본 갱신 대기':'DB 저장') : '';
+  const time=meta?.savedAt?'마지막 저장 '+dateText(meta.savedAt):'아직 저장된 학습 기록이 없어요.';
+  const backend=meta?.storage==='d1'&&meta.baseRevision&&meta.backupReady===false?' · 복구 사본 준비 중':'';
   desc.textContent=(msg?msg+' · ':'')+time+backend;
   choice.hidden=next!=='conflict'&&!meta?.conflict;
   card.querySelectorAll('button').forEach(b=>b.disabled=busy);

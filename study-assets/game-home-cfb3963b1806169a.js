@@ -38,13 +38,14 @@ body:has(#screen-zen.active) #topNavTitle{font-family:${J}${I};font-weight:400${
 #screen-zen .rb-daily-panel .rb-panel-head small{opacity:.9${I};font-weight:700${I}}
 #screen-zen .rb-daily-panel .rb-panel-head h1{font-family:${J}${I};font-weight:400${I};font-size:1.36rem${I};margin-top:2px${I}}
 #screen-zen #rbDailyPercent{font-family:${J}${I};font-weight:400${I};font-size:1.27rem${I};background:rgba(255,255,255,.18)${I};border-radius:14px${I};padding:6px 12px${I}}
+#screen-zen .rb-daily-panel .rb-panel-head .iroha-today-date{background:rgba(255,255,255,.22)${I};border:0${I};border-radius:999px${I};padding:5px 12px${I};width:auto${I};min-width:0${I};max-width:none${I};font-size:.8rem${I};font-weight:800${I};white-space:nowrap${I};box-shadow:none${I};color:#fff${I}}
 #screen-zen .rb-daily-panel .rb-progress{display:none${I}}
 #screen-zen .iroha-product-section-head{display:none${I}}
 
 #ghHero{display:flex${I};flex-direction:column${I};gap:12px${I};margin:12px 0 4px${I};font-family:'Noto Sans KR',system-ui,sans-serif${I};color:${C.ink}${I}}
 #ghStats{display:flex${I};justify-content:space-around${I};align-items:center${I};gap:6px${I};padding:10px 12px${I};border-radius:18px${I};background:#fff${I};border:2px solid ${C.line}${I};border-bottom-width:5px${I}}
 #ghStats .gh-chip{display:flex${I};align-items:center${I};gap:5px${I};font-family:${J}${I};font-size:.94rem${I};line-height:1${I};white-space:nowrap${I}}
-#ghStats .gh-chip small{font-family:'Noto Sans KR',system-ui,sans-serif${I};font-size:.72rem${I};font-weight:700${I};color:${C.sub}${I}}
+#ghStats .gh-chip small{font-family:'Noto Sans KR',system-ui,sans-serif${I};letter-spacing:0${I};font-size:.72rem${I};font-weight:700${I};color:${C.sub}${I}}
 #ghStats .gh-fire{color:${C.org}${I}} #ghStats .gh-star{color:${C.goldD}${I}} #ghStats .gh-ring{color:#1A9C84${I}}
 #ghStats svg{width:24px${I};height:24px${I};flex:none${I}}
 #ghTalk{display:flex${I};align-items:flex-end${I};gap:10px${I};padding:0 4px${I}}
@@ -60,7 +61,7 @@ body:has(#screen-zen.active) #topNavTitle{font-family:${J}${I};font-weight:400${
 #rmHead small{font-weight:800${I};color:${C.sub}${I}}
 
 #rmList{display:flex${I};flex-direction:column${I};align-items:center${I};gap:10px${I};padding:18px 0 8px${I}}
-#rmList>.rm-row{all:unset${I};box-sizing:border-box${I};position:relative${I};display:flex${I};flex-direction:column${I};align-items:center${I};gap:4px${I};width:min(190px,56%)${I};min-height:0${I};padding:0${I};border:0${I};background:none${I};box-shadow:none${I};cursor:pointer${I};-webkit-tap-highlight-color:transparent${I};text-align:center${I};transform:translateX(var(--gh-x,0))${I}}
+#rmList>.rm-row{all:unset${I};box-sizing:border-box${I};position:relative${I};display:flex${I};flex-direction:column${I};align-items:center${I};gap:4px${I};width:min(230px,66%)${I};min-height:0${I};padding:0${I};border:0${I};background:none${I};box-shadow:none${I};cursor:pointer${I};-webkit-tap-highlight-color:transparent${I};text-align:center${I};transform:translateX(var(--gh-x,0))${I}}
 #rmList>.rm-row:nth-child(8n+1){--gh-x:0px} #rmList>.rm-row:nth-child(8n+2){--gh-x:-44px} #rmList>.rm-row:nth-child(8n+3){--gh-x:-64px} #rmList>.rm-row:nth-child(8n+4){--gh-x:-34px}
 #rmList>.rm-row:nth-child(8n+5){--gh-x:10px} #rmList>.rm-row:nth-child(8n+6){--gh-x:48px} #rmList>.rm-row:nth-child(8n+7){--gh-x:64px} #rmList>.rm-row:nth-child(8n+8){--gh-x:34px}
 #rmList>.rm-row:focus-visible{outline:none${I}}
@@ -73,11 +74,12 @@ body:has(#screen-zen.active) #topNavTitle{font-family:${J}${I};font-weight:400${
 #rmList .rm-row.rm-more .rm-ico{width:60px${I};height:56px${I};border-radius:16px${I};background:#fff${I};border:2px dashed #B8AEF2${I};border-bottom:5px solid #B8AEF2${I};color:${C.pur}${I};font-size:1.19rem${I}}
 #rmList .rm-txt{display:grid${I};gap:1px${I};min-width:0${I}}
 #rmList .rm-txt b{font-size:.71rem${I};font-weight:800${I};color:#3A3550${I};letter-spacing:-.02em${I}}
-#rmList .rm-txt small{font-size:.72rem${I};font-weight:600${I};color:${C.sub}${I};line-height:1.35${I};word-break:keep-all${I}}
+#rmList .rm-txt small{font-size:.72rem${I};font-weight:600${I};color:${C.sub}${I};line-height:1.35${I};word-break:keep-all${I};display:-webkit-box${I};-webkit-line-clamp:2${I};-webkit-box-orient:vertical${I};overflow:hidden${I}}
 #rmList .rm-row.rm-more .rm-txt b{color:${C.pur}${I}}
 #rmList .rm-badge{order:-1${I};position:absolute${I};top:-4px${I};right:calc(50% - 64px)${I};z-index:1${I};padding:2px 8px${I};border-radius:999px${I};background:#fff${I};border:2px solid ${C.line}${I};font-size:.7rem${I};font-weight:800${I};color:${C.ink}${I};white-space:nowrap${I}}
 #rmList .rm-row.rm-done .rm-badge{border-color:${C.gold}${I};color:${C.goldD}${I}}
 #rmList .rm-row.rm-next .rm-badge{position:static${I};order:3${I}}
+#rmList .rm-row.rm-next .rm-ico{margin-bottom:12px${I}}
 #rmList .rm-chev{display:none${I}}
 #rmList .rm-tag{position:static${I};order:-2${I};margin-bottom:6px${I};padding:6px 14px${I};border-radius:12px${I};background:#fff${I};border:2px solid ${C.line}${I};border-bottom-width:4px${I};color:transparent${I};font-size:0${I};animation:gh-hop 1.2s ease-in-out infinite${I}}
 #rmList .rm-tag::after{content:'시작!'${I};font-family:${J}${I};font-size:.89rem${I};color:${C.pur}${I}}

@@ -1973,7 +1973,7 @@
     height:4px!important;
     margin:0 var(--iroha-layout-edge) 8px!important;
   }
-  /* Fixed settings tab strip with an independent, clipped panel scroll area. */
+  /* One scroll area for the whole settings page; the tab strip stays on top. */
   html.iroha-app-layout body.iroha-modern #screen-settings.active #settingsArea {
     display:flex!important;
     flex-direction:column!important;
@@ -1981,35 +1981,32 @@
     justify-content:flex-start!important;
     min-height:0!important;
     gap:12px!important;
-    overflow:hidden!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    overscroll-behavior-y:contain!important;
     padding:12px var(--iroha-layout-edge) calc(16px + var(--iroha-layout-safe-bottom))!important;
     scroll-padding:0!important;
   }
   html.iroha-app-layout body.iroha-modern #screen-settings.active #settingsArea > .iroha-settings-tabs {
-    position:relative!important;
-    inset:auto!important;
-    z-index:auto!important;
+    position:sticky!important;
+    top:-12px!important;
+    z-index:3!important;
     flex:0 0 auto!important;
     display:grid!important;
     grid-template-columns:repeat(4,minmax(0,1fr))!important;
     margin:0!important;
-    padding:0!important;
-    background:transparent!important;
+    padding:8px 0!important;
+    background:#F7F5FF!important;
     min-width:0!important;
   }
   html.iroha-app-layout body.iroha-modern #screen-settings.active #settingsArea > .set-group[data-settings-panel] {
     position:relative!important;
-    flex:0 1 auto!important;
+    flex:0 0 auto!important;
     min-width:0!important;
-    min-height:0!important;
     max-height:none!important;
     box-sizing:border-box!important;
     margin:0!important;
-    overflow-y:auto!important;
-    overflow-x:hidden!important;
-    overscroll-behavior-y:contain!important;
-    -webkit-overflow-scrolling:touch;
-    scroll-padding:16px;
+    overflow:visible!important;
   }
   html.iroha-app-layout body.iroha-modern #screen-settings.active #settingsArea > .set-group[data-settings-panel][hidden] {
     display:none!important;

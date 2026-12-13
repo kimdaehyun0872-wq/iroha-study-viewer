@@ -45,7 +45,7 @@ catch(err){app.showToast(err.message);}
 function settingsSections(){
 // Settings are already separated by tabs. Do not wrap entire panels or controls
 // in an additional accordion; preserve independent chapter/material disclosures.
-['studyScopeDetails','studyMaterialsDetails'].forEach(id=>installSection($(id),id));
+['studyScopeDetails'].forEach(id=>installSection($(id),id));
 }
 function activeLearning(screen){
 if(!screen)return false;
@@ -88,7 +88,7 @@ if(title==='장기 단어 점검')phase=phase.replace(/^장기 단어 점검\s*�
 original=$('listenProgress');raw=original?.textContent||'';title='청해';phase=raw.split('·').slice(1).join('·').trim();
 }else if(page.id==='screen-exam'){
 original=head.querySelector('.exam-head-copy');raw=$('examHeadTitle')?.textContent||'';
-title=page.classList.contains('exam-reading')?'독해':'청해 교재';
+title=page.classList.contains('exam-reading')?'독해':'실전 교재';
 phase=raw==='실전 교재'?'':raw;
 counter=$('examView')?.querySelector('.exam-section-title>span')?.textContent||'';
 for(const h of page.querySelectorAll('.exam-section-title h2'))

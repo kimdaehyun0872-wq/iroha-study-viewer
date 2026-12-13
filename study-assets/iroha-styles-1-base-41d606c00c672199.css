@@ -2785,13 +2785,6 @@ h3,
   #screen-library .gr-open-label {
     flex: 0 0 auto;
   }
-  #screen-library .gr-note-card[open] .gr-open-label {
-    font-size: 0;
-  }
-  #screen-library .gr-note-card[open] .gr-open-label:after {
-    content: "\00c811\00ae30";
-    font-size: var(--fs-caption);
-  }
   #screen-library .gr-note-body {
     padding: 0 16px 16px;
     border-top: 1px solid #edf0f4;
