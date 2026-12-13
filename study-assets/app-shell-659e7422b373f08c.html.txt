@@ -538,7 +538,7 @@ body > :not(#studyDbBoot) { visibility: hidden !important; }
 <script id="iroha-1118-listening-ab-scope" src="./study-assets/iroha-1118-listening-ab-scope-aa4e2600238ddd84.js"></script>
 <!-- 2026-11-18: scoped readability improvement; no source questions or learning logic changed. -->
 <link rel="stylesheet" id="iroha-study-readability-20261118" href="./study-assets/iroha-study-readability-20261118-456991f09191ea23.css">
-<script id="iroha-study-readability-20261118-runtime" src="./study-assets/iroha-study-readability-20261118-runtime-aafb7f601e3c5e7a.js"></script>
+<script id="iroha-study-readability-20261118-runtime" src="./study-assets/iroha-study-readability-20261118-runtime-0179c19b86f59c0e.js"></script>
 <!-- Unified Japanese reading coverage and regression audit: 2026-11-19 -->
 <link rel="stylesheet" id="iroha-reading-consistency-20261119-style" href="./study-assets/iroha-reading-consistency-20261119-style-df300623127adfd7.css">
 <script id="iroha-reading-consistency-20261119" src="./study-assets/iroha-reading-consistency-20261119-3c53231d0947c6ae.js"></script>

@@ -19,7 +19,6 @@
     ['#screen-library .gr-rule',28],
     ['#screen-library .gr-ex',28],
     ['#screen-library .gr-note',34],
-    ['#screen-library .dialogue-cell',28],
     ['#screen-library .chat-ja',24],
     ['#screen-library .chat-ko',32]
   ];
