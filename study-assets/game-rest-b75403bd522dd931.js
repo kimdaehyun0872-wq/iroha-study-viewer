@@ -224,7 +224,7 @@ ${SCR.slice(0,3).map(s => `${s} .study-disclosure>summary`).join(',')}{${title};
 
 /* 설정 */
 #screen-settings .settings-area{background:transparent${I}}
-#screen-settings .set-group:not(:empty){${card};padding:14px 16px${I};margin-bottom:14px${I}}
+#screen-settings #settingsArea>.set-group:not(:empty){${card};padding:14px 16px${I};margin-bottom:14px${I}}
 #screen-settings .set-group-title{${title};color:${C.pur}${I};font-size:1.02rem${I}}
 #screen-settings .setting-select{border:2px solid ${C.line}${I};border-radius:14px${I};background:#fff${I};font-weight:700${I}}
 #screen-settings .audio-switch{position:relative${I};min-width:64px${I};border-radius:999px${I};border:0${I};border-bottom:4px solid ${C.offD}${I};background:${C.off}${I};color:${C.sub}${I};font-weight:800${I};${press}}
