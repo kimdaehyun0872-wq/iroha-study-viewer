@@ -1,0 +1,6 @@
+@layer iroha-unlayered {
+  #screen-exam.iroha-1118-listening-ab #examView .exam-question-card .exam-jp,
+  #screen-exam.iroha-1118-listening-ab #examView .exam-question-card .exam-feedback .jp {
+    white-space: pre-line !important;
+  }
+}

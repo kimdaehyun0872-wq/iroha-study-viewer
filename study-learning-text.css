@@ -1,0 +1,26 @@
+/* Shared learning text sizes, in rem so browser text preferences still apply. */
+:root {
+ --fs-ruby: 11px; --fs-caption: 12px; --fs-note: 14px; --fs-body: 16px; --fs-sentence: 18px; --fs-title: 22px; --fs-word: 28px;
+ --study-word: 1.75rem;
+ --study-sentence: 1.125rem;
+ --study-meaning: 1rem;
+ --study-reading: .9375rem;
+ --study-note: .875rem;
+ --study-ruby: .6875rem;
+}
+:root[data-text-size="large"] {
+ --study-word: 2rem;
+ --study-sentence: 1.25rem;
+ --study-meaning: 1.125rem;
+ --study-reading: 1.0625rem;
+ --study-note: 1rem;
+ --study-ruby: .75rem;
+}
+:root[data-text-size="xlarge"] {
+ --study-word: 2.25rem;
+ --study-sentence: 1.375rem;
+ --study-meaning: 1.25rem;
+ --study-reading: 1.125rem;
+ --study-note: 1.0625rem;
+ --study-ruby: .8125rem;
+}

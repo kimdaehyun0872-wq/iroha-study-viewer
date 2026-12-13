@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="theme-color" content="#F7F5FF">
+ <title>한자 읽기 카드 · 일본어 학습</title>
+ <link rel="stylesheet" href="./study-learning-text.css?v=1">
+ <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap" media="print" onload="this.media='all'">
+ <link rel="stylesheet" href="./study-kanji-cards.css?v=20261212b">
+ <script src="./study-neural-voice.js" defer></script>
+ <script src="./study-voice.js" defer></script>
+ <script type="module" src="./cloud/kanji-boot.js?v=20261210v"></script>
+</head>
+<body>
+ <main class="wrap">
+  <header class="app-header">
+   <a class="home" href="./study.html" aria-label="일본어 학습으로 돌아가기"><svg class="design-back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></a>
+   <h1>한자 읽기 카드</h1>
+   <span class="furi-toggle compact exam-lock" role="note" aria-label="읽는 법을 맞히는 카드라 정답 전까지 읽는 법을 가려요">읽는 법 가림</span>
+  </header>
+  <section class="progress-card" aria-label="오늘 분량">
+   <div class="progress-head"><strong id="progress-text">오늘 학습</strong><span id="mix"></span></div>
+   <progress id="progress" max="30" value="0" aria-label="오늘 학습 진행"></progress>
+   <p id="sync" role="status">학습 기록 불러오는 중…</p>
+  </section>
+  <nav aria-label="한자 카드 메뉴">
+   <button id="study-tab" type="button" aria-pressed="true">오늘 학습</button>
+   <button id="wrong-tab" type="button" aria-pressed="false">오답 복습</button>
+  </nav>
+  <div class="connection">
+   <p id="message" role="status"></p>
+   <button id="retry" type="button" hidden>다시 연결</button>
+   <a id="sign-in" href="./study-kanji-cards.html" target="_top" hidden>로그인</a>
+  </div>
+  <section id="study" aria-label="한자 카드">
+   <div id="waiting-with-card"></div>
+   <section id="practice" class="practice-panel" aria-labelledby="practice-title" hidden>
+    <div class="practice-header">
+     <h2 id="practice-title">대기 중 오답</h2>
+     <p id="practice-progress" role="status"></p>
+     <button id="practice-back" class="home" type="button" aria-label="오답 복습 목록으로"><svg class="design-back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>
+    </div>
+    <p id="practice-note">오늘 분량과 복습 일정에는 반영되지 않아요.</p>
+   </section>
+   <div id="card" class="card" hidden>
+    <span class="tag" id="kind"></span>
+    <div class="prompt"><div class="kanji" lang="ja" id="word"></div><p id="cue"></p></div>
+    <div class="answer-slot">
+     <div id="hint">읽는 법을 골라 보세요.</div>
+     <div id="choices" class="choices" role="group" aria-label="읽는 법 고르기"></div>
+     <div id="answer" class="answer" hidden tabindex="-1">
+      <p id="verdict" class="verdict" role="status"></p>
+      <div class="reading"><span lang="ja" id="reading"></span><button id="listen" type="button">▶ 듣기</button></div>
+      <div id="meaning"></div>
+      <div id="bridge" class="bridge" aria-label="한자음으로 풀어 보기"></div>
+      <p id="chosen-note" class="chosen-note"></p>
+      <div id="family" class="family" aria-label="같은 한자가 든 단어"></div>
+     </div>
+    </div>
+   </div>
+   <div class="actions" id="actions" hidden>
+    <button id="reveal" class="miss" type="button">모르겠어요</button>
+    <button id="miss" class="miss" type="button" hidden>모름</button>
+    <button id="know" class="primary" type="button" hidden>다음</button>
+    <button id="practice-next" class="primary" type="button" hidden>다음 카드</button>
+   </div>
+   <div class="card finish" id="finish" hidden>
+    <h2 id="finish-title" tabindex="-1">오늘 분량 완료</h2><p id="finish-note"></p>
+    <button class="primary" id="wrong-continue" type="button" hidden>다음 오답 보기</button>
+    <div id="waiting-with-summary">
+     <div id="waiting" class="waiting" hidden>
+      <p id="waiting-count"></p>
+      <p id="waiting-date"></p>
+      <button id="waiting-open" type="button">대기 중 오답 확인하기</button>
+     </div>
+    </div>
+   </div>
+   <p class="repeats" id="repeats"></p>
+  </section>
+ </main>
+</body>
+</html>

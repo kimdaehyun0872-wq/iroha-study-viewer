@@ -1,0 +1,816 @@
+/* 화면 꾸밈 묶음 (iroha-styles-3-listening-header)
+ * 불러오는 순서: styles-1 → styles-2 → 작은 파일들 → styles-3 → 작은 파일들 → styles-4.
+ * 뒤에 오는 규칙이 앞의 규칙을 덮으므로 파일 순서와 파일 안의 순서를 바꾸지 마세요.
+ * 2026-12-11 정리:
+ *  - 같은 선택자가 여러 곳에 흩어져 있던 규칙을, 화면 결과가 바뀌지 않는 경우에만 처음 나오는 자리로 모았습니다.
+ *  - 한 줄에 뭉쳐 있던 규칙을 속성 하나에 한 줄씩 펼쳤습니다.
+ *  - "원래 파일" 표시는 예전 파일 경계입니다. 어떤 고치기가 어디서 왔는지 찾을 때 참고하세요.
+ * 새 규칙을 넣을 때는 먼저 같은 선택자를 이 파일에서 찾아 그 자리에 넣어 주세요.
+ */
+
+/* ===== 원래 파일: study-assets/iroha-car-listening-style-0e0a2093a1a91806.css ===== */
+
+/* Car listening: controls are only for audio; no grade/SRS interactions. */
+html body #screen-exam .ui-practice-entry.iroha-car-entry {
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:8px!important;
+}
+html body #screen-exam .iroha-car-entry .exam-action {
+  width:100%!important;
+  min-width:0!important;
+  height:100%!important;
+  min-height:64px!important;
+  margin:0!important;
+  text-align:center!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  align-items:center!important;
+}
+html body #screen-exam .iroha-car-entry .exam-action b {
+  margin:0 0 4px!important;
+  font-size:var(--fs-note)!important;
+}
+html body #screen-exam .iroha-car-entry .exam-action span {
+  font-size:var(--fs-caption)!important;
+  line-height:1.35!important;
+}
+html body #screen-exam .iroha-car-entry-button {
+  background:var(--app-surface,#fff)!important;
+  border:1px solid var(--app-line,#e7e3f5)!important;
+}
+html body #screen-exam .iroha-car-player {
+  max-width:560px;
+  margin:16px auto 32px;
+  text-align:center;
+  padding:24px 16px 24px;
+}
+html body #screen-exam .iroha-car-tag {
+  font-weight:800;
+  font-size:var(--fs-caption);
+  opacity:.72;
+  margin-bottom:16px;
+}
+html body #screen-exam .iroha-car-title {
+  font-size:var(--fs-title);
+  line-height:1.4;
+  word-break:keep-all;
+  margin:0 0 12px;
+}
+html body #screen-exam .iroha-car-count {
+  font-size:42px;
+  line-height:1.2;
+  font-weight:850;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-1.5px;
+}
+html body #screen-exam .iroha-car-status {
+  font-size:var(--fs-note);
+  min-height:50px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:12px 0;
+  color:var(--app-muted,#6b6585);
+  word-break:keep-all;
+}
+html body #screen-exam .iroha-car-main {
+  display:block;
+  width:100%;
+  min-height:64px;
+  padding:16px;
+  border-radius:16px;
+  background:var(--app-accent,#6c5ce7);
+  color:#fff;
+  font-weight:800;
+  font-size:var(--fs-sentence);
+}
+html body #screen-exam .iroha-car-controls {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin:12px 0;
+}
+html body #screen-exam .iroha-car-controls button {
+  min-height:52px;
+  border-radius:12px;
+  border:1px solid var(--app-line,#e7e3f5);
+  background:var(--app-surface,#fff);
+  color:var(--app-ink,#2a2540);
+  font-size:var(--fs-note);
+  font-weight:750;
+}
+html body #screen-exam .iroha-car-controls button:disabled {
+  opacity:.4;
+}
+html body #screen-exam .iroha-car-choices {
+  border-top:1px solid var(--app-line,#e7e3f5);
+  margin:24px 0 4px;
+  padding-top:20px;
+  text-align:left;
+}
+html body #screen-exam .iroha-car-choices[hidden],
+html body #screen-exam .iroha-car-choice-detail[hidden],
+html body #screen-exam .iroha-car-reading[hidden] {
+  display:none!important;
+}
+html body #screen-exam .iroha-car-choices h3 {
+  font-size:var(--fs-body);
+  font-weight:800;
+  line-height:1.5;
+  margin:0 0 4px;
+}
+html body #screen-exam .iroha-car-choice-help {
+  font-size:var(--fs-caption);
+  line-height:1.6;
+  color:var(--app-muted,#6b6585);
+  margin:0 0 16px;
+}
+html body #screen-exam .iroha-car-choice-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+}
+@media(min-width:390px) {
+  html body #screen-exam .iroha-car-choice-grid {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
+}
+html body #screen-exam .iroha-car-choice-button {
+  box-sizing:border-box;
+  min-width:0;
+  min-height:50px;
+  padding:8px 4px;
+  border:1px solid var(--app-line,#e7e3f5);
+  border-radius:12px;
+  background:var(--app-surface,#fff);
+  color:var(--app-ink,#2a2540);
+  font-size:var(--fs-note);
+  font-weight:750;
+  white-space:normal;
+  word-break:keep-all;
+}
+html body #screen-exam .iroha-car-choice-button.selected {
+  border-color:var(--app-accent,#6c5ce7);
+  background:var(--app-accent-soft,#edf0ff);
+  box-shadow:inset 0 0 0 1px var(--app-accent,#6c5ce7);
+}
+html body #screen-exam .iroha-car-choice-detail {
+  margin-top:16px;
+  padding:16px;
+  border:1px solid var(--app-line,#e7e3f5);
+  border-radius:14px;
+  background:var(--app-surface,#fff);
+}
+html body #screen-exam .iroha-car-choice-head {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+html body #screen-exam .iroha-car-choice-head strong {
+  font-size:var(--fs-note);
+  font-weight:800;
+}
+html body #screen-exam .iroha-car-japanese {
+  font-size:var(--fs-sentence);
+  font-weight:700;
+  line-height:1.8;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  text-align:left;
+  margin:16px 0 4px;
+}
+html body #screen-exam .iroha-car-reading {
+  font-size:var(--fs-caption);
+  line-height:1.7;
+  color:var(--app-muted,#6b6585);
+  white-space:pre-wrap;
+  margin:0 0 8px;
+}
+html body #screen-exam .iroha-car-translation {
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:8px;
+  width:100%;
+  min-height:78px;
+  padding:12px 12px;
+  margin-top:16px;
+  border:1px solid var(--app-line,#e7e3f5);
+  border-radius:12px;
+  background:var(--app-bg,#f6f7f9);
+  color:var(--app-ink,#2a2540);
+  text-align:center;
+}
+html body #screen-exam .iroha-car-meaning {
+  font-size:var(--fs-note);
+  line-height:1.7;
+  white-space:pre-wrap;
+  word-break:keep-all;
+}
+html body #screen-exam .iroha-car-meaning.masked {
+  letter-spacing:1.5px;
+  color:var(--app-muted,#6b6585);
+}
+html body #screen-exam .iroha-car-translation small {
+  font-size:var(--fs-caption);
+  font-weight:600;
+  color:var(--app-muted,#6b6585);
+}
+html body #screen-exam .iroha-car-translation:disabled {
+  opacity:.7;
+  cursor:default;
+}
+html body #screen-exam .iroha-car-note {
+  font-size:var(--fs-caption);
+  line-height:1.7;
+  word-break:keep-all;
+  color:var(--app-muted,#6b6585);
+  margin:20px 0;
+}
+html body #screen-exam .iroha-car-back {
+  min-height:44px;
+  padding:8px 20px;
+  text-decoration:underline;
+  color:var(--app-muted,#6b6585);
+  font-size:var(--fs-note);
+}
+
+/* ===== 원래 파일: study-assets/iroha-common-back-header-legacy-4298273fb7437a9e.css ===== */
+
+/* 20261114: common back-header geometry and reading-toggle alignment.
+   Presentation only: navigation, reading preference and study storage remain untouched. */
+html body.iroha-modern :is(#screen-settings .header,#screen-library .header,#screen-study .rb-study-head,#screen-listening .rb-study-head,#screen-exam .exam-head,.transfer-header.rb-study-head) {
+  box-sizing:border-box!important;
+  display:grid!important;
+  grid-template-columns:var(--iroha-common-back-w) minmax(0,1fr) var(--iroha-common-furi-w)!important;
+  align-items:center!important;
+  column-gap:var(--iroha-common-head-gap)!important;
+  min-height:var(--iroha-common-head-h)!important;
+  height:auto!important;
+  padding:8px 0!important;
+  margin:0 0 12px!important;
+}
+html body.iroha-modern :is(#screen-settings .header) {
+  grid-template-columns:var(--iroha-common-back-w) minmax(0,1fr) var(--iroha-common-furi-w)!important;
+}
+html body.iroha-modern :is(#screen-settings .header,#screen-library .header,#screen-study .rb-study-head,#screen-listening .rb-study-head,#screen-exam .exam-head,.transfer-header.rb-study-head) > .btn-back,
+html body.iroha-modern .transfer-header.rb-study-head > .transfer-back {
+  box-sizing:border-box!important;
+  grid-column:1!important;
+  justify-self:start!important;
+  width:var(--iroha-common-back-w)!important;
+  min-width:0!important;
+  min-height:40px!important;
+  margin:0!important;
+  white-space:nowrap!important;
+}
+html body.iroha-modern :is(#screen-settings .header,#screen-library .header,#screen-study .rb-study-head,#screen-listening .rb-study-head,#screen-exam .exam-head,.transfer-header.rb-study-head) > :not(.btn-back):not(.transfer-back):not(.furi-toggle):not(.transfer-furi):last-child {
+  min-width:0;
+}
+html body.iroha-modern #screen-listening .rb-study-head > div:last-child {
+  grid-column:3!important;
+  justify-self:end!important;
+  display:flex!important;
+  align-items:center!important;
+  gap:4px!important;
+  min-width:0!important;
+}
+html body.iroha-modern #screen-listening .rb-study-head #listenScore {
+  min-width:35px!important;
+  font-size:var(--fs-caption)!important;
+}
+html body.iroha-modern #screen-settings .header > .title-main,
+html body.iroha-modern #screen-library .header > #libTitle {
+  grid-column:2!important;
+  min-width:0!important;
+  margin:0!important;
+}
+html body.iroha-modern #screen-library .header {
+  padding-top:8px!important;
+}
+@media(max-width:390px) {
+  :root {
+    --iroha-common-back-w:76px;
+    --iroha-common-furi-w:94px;
+    --iroha-common-head-gap:8px;
+  }
+  html body.iroha-modern #screen-listening .rb-study-head #listenScore {
+    min-width:30px!important;
+    font-size:var(--fs-caption)!important;
+  }
+}
+@layer hand-controls {
+  /* Unified top control placement: top=14px, left=18px on 390px viewport.
+   Preserve each screen's navigation handlers, right-side tools and content. */
+  /* Top navigation: Today and Practice now share one height and inset. */
+  html body.iroha-modern.has-tabbar:has(#screen-zen.active) .top-app-bar,
+  html body.iroha-modern.has-tabbar:has(#screen-practice.active) .top-app-bar {
+    box-sizing:border-box!important;
+    height:72px!important;
+    padding:12px 16px!important;
+    align-items:center!important;
+  }
+  /* In-screen headers: identical back and headline columns. */
+  html body.iroha-modern :is(#screen-settings .header,#screen-library .header, #screen-study .rb-study-head,#screen-listening .rb-study-head,#screen-exam .exam-head) {
+    grid-template-columns:var(--iroha-nav-press-size) minmax(0,1fr) auto!important;
+    column-gap:var(--iroha-nav-gap)!important;
+  }
+  html body.iroha-modern :is(#screen-settings .header,#screen-library .header, #screen-study .rb-study-head,#screen-listening .rb-study-head,#screen-exam .exam-head)>.btn-back {
+    width:var(--iroha-nav-press-size)!important;
+    height:var(--iroha-nav-press-size)!important;
+    min-height:var(--iroha-nav-press-size)!important;
+    min-width:var(--iroha-nav-press-size)!important;
+    padding:8px!important;
+    margin:0!important;
+    justify-self:start!important;
+  }
+  /* Settings / library each have a padded parent; only align header content, not the data. */
+  html body.iroha-modern #screen-settings,
+  html body.iroha-modern #screen-library {
+    padding-top:16px!important;
+  }
+  html body.iroha-modern #screen-settings .header,
+  html body.iroha-modern #screen-library .header {
+    box-sizing:border-box!important;
+    height:auto!important;
+    min-height:56px!important;
+    padding:0 0 12px!important;
+  }
+  /* Study/exam are full-screen overlays; reserve real space before their header.
+   Never use visual-only transforms that could overlap the next control. */
+  html body.iroha-modern #screen-study .rb-study-head,
+  html body.iroha-modern #screen-listening .rb-study-head {
+    box-sizing:border-box!important;
+    margin-top:16px!important;
+    min-height:56px!important;
+    height:auto!important;
+  }
+  html body.iroha-modern #screen-exam .exam-head {
+    box-sizing:border-box!important;
+    margin-top:8px!important;
+    min-height:56px!important;
+    height:auto!important;
+    padding-left:16px!important;
+    padding-right:16px!important;
+  }
+  /* If the top-level app is centered on a wide view, use the same content edge. */
+  @media(min-width:700px) {
+    html body.iroha-modern.has-tabbar:has(#screen-zen.active) .top-app-bar,
+    html body.iroha-modern.has-tabbar:has(#screen-practice.active) .top-app-bar {
+      padding-left:32px!important;
+      padding-right:32px!important;
+    }
+    html body.iroha-modern #screen-exam .exam-head {
+      padding-left:0!important;
+      padding-right:0!important;
+    }
+  }
+  @media(max-width:370px) {
+    html body.iroha-modern.has-tabbar:has(#screen-zen.active) .top-app-bar,
+    html body.iroha-modern.has-tabbar:has(#screen-practice.active) .top-app-bar {
+      padding-left:12px!important;
+      padding-right:12px!important;
+    }
+    html body.iroha-modern #screen-study .rb-study-head,
+    html body.iroha-modern #screen-listening .rb-study-head,
+    html body.iroha-modern #screen-exam .exam-head {
+      padding-left:12px!important;
+      padding-right:12px!important;
+    }
+  }
+  /* A later mobile viewport-owner rule has stronger specificity; override it
+   within the same hand-controls layer rather than fighting it with transforms. */
+  @media(max-width:900px),(pointer:coarse) {
+    html body.iroha-modern #screen-exam.phone-learning-frame .exam-head,
+    html body.iroha-modern #screen-listening.phone-learning-frame .rb-study-head {
+      margin-top:8px!important;
+      padding:4px 16px!important;
+    }
+  }
+  /* Library wrapper has its own 12px bottom-padding and 68px box. Align visible
+   controls without shrinking the chapter/search area or changing scroll position. */
+  @media(min-width:901px) and (pointer:fine) {
+    html body.iroha-modern #screen-exam .exam-head {
+      margin-top:8px!important;
+    }
+    html body.iroha-modern #screen-study .rb-study-head {
+      margin-top:8px!important;
+      padding-left:0!important;
+      padding-right:0!important;
+    }
+    html body.iroha-modern #screen-listening .rb-study-head {
+      margin-top:8px!important;
+      padding-left:0!important;
+      padding-right:0!important;
+    }
+  }
+  @media(max-width:370px) {
+    html body.iroha-modern #screen-exam.phone-learning-frame .exam-head,
+    html body.iroha-modern #screen-listening.phone-learning-frame .rb-study-head {
+      padding-left:12px!important;
+      padding-right:12px!important;
+    }
+  }
+}
+
+/* Correct a missing member of the existing common header family.
+   Scoped only to the unified wrong-answer review screen. */
+@layer hand-controls {
+  html body.iroha-modern #screen-evening .transfer-header.rb-study-head {
+    box-sizing:border-box!important;
+    display:grid!important;
+    width:100%!important;
+    min-height:56px!important;
+    height:auto!important;
+    max-height:none!important;
+    margin:16px 0 0!important;
+    padding:0 16px 12px!important;
+    grid-template-columns:44px minmax(0,1fr) 88px!important;
+    column-gap:12px!important;
+    align-items:center!important;
+    gap:0 12px!important;
+  }
+  html body.iroha-modern #screen-evening .transfer-header.rb-study-head > .transfer-back.btn-back {
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    box-sizing:border-box!important;
+    grid-column:1!important;
+    width:44px!important;
+    min-width:44px!important;
+    max-width:44px!important;
+    height:44px!important;
+    min-height:44px!important;
+    padding:8px!important;
+    margin:0!important;
+    border-radius:12px!important;
+  }
+  html body.iroha-modern #screen-evening .transfer-header.rb-study-head > .design-header-progress {
+    grid-column:2!important;
+    min-width:0!important;
+    max-width:100%!important;
+  }
+  html body.iroha-modern #screen-evening .transfer-header.rb-study-head > .transfer-furi {
+    grid-column:3!important;
+    justify-self:end!important;
+    box-sizing:border-box!important;
+    width:88px!important;
+    min-width:0!important;
+    max-width:88px!important;
+    height:44px!important;
+    padding:8px 2px!important;
+    text-align:center!important;
+    white-space:nowrap!important;
+  }
+  html body.iroha-modern #screen-evening .transfer-complete:not(.iroha-shared-completion) {
+    box-sizing:border-box!important;
+    width:calc(100% - 32px)!important;
+    max-width:480px!important;
+    margin:16px auto!important;
+    padding:24px 20px!important;
+    border:1px solid var(--app-line,#e7e3f5)!important;
+    border-radius:16px!important;
+    background:var(--app-surface,#fff)!important;
+    text-align:center!important;
+  }
+  html body.iroha-modern #screen-evening .transfer-complete:not(.iroha-shared-completion) h2 {
+    font-size:var(--fs-sentence)!important;
+    line-height:1.5!important;
+    margin:0!important;
+    overflow-wrap:anywhere!important;
+  }
+  html body.iroha-modern #screen-evening .transfer-complete:not(.iroha-shared-completion) > .transfer-secondary {
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    min-width:146px!important;
+    min-height:48px!important;
+    margin:20px auto 0!important;
+    padding:8px 16px!important;
+    border:1px solid var(--app-line,#e7e3f5)!important;
+    border-radius:14px!important;
+    background:var(--app-surface,#fff)!important;
+    color:var(--app-accent,#6c5ce7)!important;
+    font:600 15px/1.5 var(--font-main,sans-serif)!important;
+  }
+  /* Previously non-word errors had no card at all, unlike word errors.
+     Give them the same surface/spacing without changing question logic. */
+  html body.iroha-modern #screen-evening .transfer-question {
+    box-sizing:border-box!important;
+    width:calc(100% - 32px)!important;
+    max-width:680px!important;
+    min-width:0!important;
+    margin:16px auto 16px!important;
+    padding:20px 16px!important;
+    border:1px solid var(--app-line,#e7e3f5)!important;
+    border-radius:16px!important;
+    background:var(--app-surface,#fff)!important;
+  }
+  html body.iroha-modern #screen-evening .transfer-question > h2 {
+    font-size:var(--fs-body)!important;
+    line-height:1.55!important;
+    font-weight:650!important;
+    margin:0 0 12px!important;
+    overflow-wrap:anywhere!important;
+  }
+  html body.iroha-modern #screen-evening .transfer-passage {
+    box-sizing:border-box!important;
+    width:100%!important;
+    margin:4px 0 16px!important;
+  }
+  html body.iroha-modern #screen-evening .transfer-passage p[lang="ja"] {
+    font-size:var(--fs-sentence)!important;
+    line-height:1.8!important;
+    overflow-wrap:anywhere!important;
+  }
+  html body.iroha-modern #screen-evening .transfer-question > .evening-audio {
+    display:inline-flex!important;
+    align-items:center!important;
+    min-height:44px!important;
+    margin:4px 0 0!important;
+    padding:8px 12px!important;
+    border:1px solid var(--app-line,#e7e3f5)!important;
+    border-radius:12px!important;
+    background:var(--app-bg,#f7f5ff)!important;
+    color:var(--app-ink,#2a2540)!important;
+    font:600 13px/1.5 var(--font-main,sans-serif)!important;
+  }
+  html body.iroha-modern #screen-evening .transfer-feedback {
+    box-sizing:border-box!important;
+    width:calc(100% - 32px)!important;
+    max-width:680px!important;
+    margin:0 auto 16px!important;
+    padding:16px!important;
+    border:1px solid var(--app-line,#e7e3f5)!important;
+    border-radius:16px!important;
+    background:var(--app-surface,#fff)!important;
+  }
+  html body.iroha-modern #screen-evening .transfer-options {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    width:calc(100% - 32px)!important;
+    max-width:680px!important;
+    margin:0 auto!important;
+    gap:8px!important;
+    padding:0!important;
+  }
+  html body.iroha-modern #screen-evening .transfer-option.btn-opt.ui-choice {
+    display:grid!important;
+    grid-template-columns:32px minmax(0,1fr)!important;
+    gap:12px!important;
+    align-items:center!important;
+    text-align:left!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:52px!important;
+    padding:12px 16px!important;
+    border:1px solid var(--app-line,#e7e3f5)!important;
+    border-radius:14px!important;
+    background:var(--app-surface,#fff)!important;
+    color:var(--app-ink,#2a2540)!important;
+    font:500 15px/1.5 var(--font-main,sans-serif)!important;
+    white-space:normal!important;
+    overflow-wrap:anywhere!important;
+  }
+  html body.iroha-modern #screen-evening .transfer-option.btn-opt.ui-choice::before {
+    content:none!important;
+    display:none!important;
+  }
+  html body.iroha-modern #screen-evening .transfer-option .transfer-option-index {
+    display:grid!important;
+    place-items:center!important;
+    width:28px!important;
+    height:28px!important;
+    border-radius:9px!important;
+    background:var(--app-bg,#f7f5ff)!important;
+    color:var(--app-accent,#6c5ce7)!important;
+    font-weight:700!important;
+    font-size:var(--fs-note)!important;
+  }
+  html body.iroha-modern #screen-evening .transfer-option > span:last-child {
+    min-width:0!important;
+    white-space:normal!important;
+  }
+  html body.iroha-modern #screen-evening .transfer-help {
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:8px!important;
+    width:calc(100% - 32px)!important;
+    max-width:680px!important;
+    margin:16px auto!important;
+  }
+  html body.iroha-modern #screen-evening .transfer-help .transfer-text {
+    min-width:0!important;
+    min-height:44px!important;
+    padding:8px 12px!important;
+    border:1px solid var(--app-line,#e7e3f5)!important;
+    border-radius:12px!important;
+    background:var(--app-surface,#fff)!important;
+    color:var(--app-muted,#6b6585)!important;
+    font:600 13px/1.5 var(--font-main,sans-serif)!important;
+  }
+  html body.iroha-modern #screen-evening .transfer-hint {
+    box-sizing:border-box!important;
+    width:calc(100% - 32px)!important;
+    max-width:680px!important;
+    margin:8px auto!important;
+    padding:16px!important;
+    border-radius:14px!important;
+    background:var(--app-surface,#fff)!important;
+    overflow-wrap:anywhere!important;
+  }
+  @media(max-width:370px) {
+    html body.iroha-modern #screen-evening .transfer-header.rb-study-head {
+      padding-left:12px!important;
+      padding-right:12px!important;
+      column-gap:8px!important;
+      gap:0 8px!important;
+    }
+  }
+  @media(min-width:700px) {
+    html body.iroha-modern #screen-evening .transfer-header.rb-study-head {
+      max-width:560px!important;
+      margin-left:auto!important;
+      margin-right:auto!important;
+    }
+  }
+}
+@layer iroha-inline {
+  html body.iroha-modern #screen-evening .evening-scope-body {
+    width:100%;
+    max-width:560px;
+    margin:0 auto;
+    padding:20px 16px max(28px,env(safe-area-inset-bottom,0px));
+    box-sizing:border-box;
+  }
+  html body.iroha-modern #screen-evening .evening-scope-content {
+    display:flex;
+    flex-direction:column;
+    gap:24px;
+    max-width:560px;
+    margin-inline:auto;
+  }
+  html body.iroha-modern #screen-evening .evening-scope-body h2 {
+    margin:0 0 16px;
+    font-size:var(--study-meaning);
+    font-weight:750;
+    line-height:1.45;
+    color:var(--app-ink);
+  }
+  html body.iroha-modern #screen-evening .evening-scope-start {
+    width:100%;
+    min-height:52px;
+    margin:0;
+    padding:12px 16px;
+    font-size:var(--study-meaning);
+    line-height:1.45;
+    white-space:normal;
+    word-break:keep-all;
+  }
+  html body.iroha-modern #screen-evening .evening-scope-empty {
+    margin:0;
+    padding:16px 16px;
+    font-size:var(--study-meaning);
+    line-height:1.55;
+    color:var(--app-muted);
+  }
+  html body.iroha-modern #screen-evening .evening-scope-waiting {
+    padding:16px 16px;
+    border:1px solid var(--app-line);
+    border-radius:16px;
+    background:var(--app-surface);
+    min-width:0;
+  }
+  html body.iroha-modern #screen-evening .evening-scope-waiting h2 {
+    margin:0;
+  }
+  html body.iroha-modern #screen-evening .evening-scope-waiting ul {
+    margin:8px 0 0;
+    padding:0;
+    list-style:none;
+  }
+  html body.iroha-modern #screen-evening .evening-scope-waiting li {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:2px 12px;
+    padding:8px 0;
+    font-size:var(--study-note);
+    line-height:1.5;
+    word-break:keep-all;
+    overflow-wrap:anywhere;
+  }
+  html body.iroha-modern #screen-evening .evening-scope-waiting li+li {
+    border-top:1px solid var(--app-line);
+  }
+  html body.iroha-modern #screen-evening .evening-scope-waiting li:last-child {
+    padding-bottom:0;
+  }
+  html body.iroha-modern #screen-evening .evening-scope-due {
+    color:var(--app-muted);
+  }
+  html body.iroha-modern #screen-evening .evening-scope-grid {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:12px;
+  }
+  html body.iroha-modern #screen-evening .evening-scope-item {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    align-content:center;
+    align-items:baseline;
+    gap:4px 16px;
+    text-align:left;
+    min-width:0;
+    min-height:72px;
+    padding:16px 16px;
+    box-sizing:border-box;
+    border-radius:12px;
+    border:1px solid var(--app-line);
+    background:var(--app-surface);
+    color:var(--app-ink);
+    white-space:normal;
+    word-break:keep-all;
+    overflow-wrap:anywhere;
+  }
+  html body.iroha-modern #screen-evening .evening-scope-item strong {
+    min-width:0;
+    font-size:var(--study-meaning);
+    line-height:1.4;
+    font-weight:750;
+  }
+  html body.iroha-modern #screen-evening .evening-scope-item span {
+    grid-column:1/-1;
+    font-size:var(--study-note);
+    line-height:1.5;
+    color:var(--app-muted);
+  }
+  html body.iroha-modern #screen-evening .evening-scope-item b {
+    font-size:var(--study-note);
+    line-height:1.4;
+    color:var(--app-accent);
+    font-weight:750;
+  }
+  html body.iroha-modern #screen-evening .evening-explanation {
+    margin:12px 0 16px;
+    border-top:1px solid var(--app-line);
+    padding-top:12px;
+    text-align:left;
+  }
+  html body.iroha-modern #screen-evening .evening-explanation h3 {
+    font-size:var(--fs-note);
+    font-weight:750;
+    margin:0 0 8px;
+    color:var(--app-ink);
+  }
+  html body.iroha-modern #screen-evening .evening-explanation p {
+    font-size:var(--fs-note);
+    line-height:1.65;
+    white-space:pre-wrap;
+    word-break:keep-all;
+    color:var(--app-muted);
+  }
+  html body.iroha-modern #screen-study.iroha-mastered-check #issueQuestionTools {
+    display:none!important;
+  }
+  html body.iroha-modern #screen-evening .word-review-card .q-main[lang="ko"] {
+    font-size:clamp(25px,6vw,36px);
+    word-break:keep-all;
+  }
+  html body.iroha-modern #screen-evening .word-review-card .word-review-meaning[lang="ja"] {
+    font-size:clamp(22px,5vw,29px);
+    font-weight:700;
+    line-height:1.7;
+  }
+  html body.iroha-modern #screen-study .iroha-compound-guide {
+    font-size:var(--fs-caption);
+    line-height:1.5;
+    color:var(--app-muted);
+    padding:8px 8px;
+    margin:8px auto 0;
+    text-align:center;
+    max-width:100%;
+    box-sizing:border-box;
+  }
+  html body.iroha-modern #screen-study.iroha-mastered-check #issueMarkOpen {
+    font-size:var(--fs-caption);
+    min-height:44px;
+    padding:8px 12px;
+  }
+  @media(min-width:600px) {
+    html body.iroha-modern #screen-evening .evening-scope-grid {
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:16px;
+    }
+  }
+  @media(max-width:360px) {
+    html body.iroha-modern #screen-evening .evening-scope-body {
+      padding-inline:12px;
+    }
+  }
+}

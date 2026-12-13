@@ -1,0 +1,61 @@
+@layer hand-controls {
+  /* Applied only to detected long text inside study/answer regions. */
+  html body.iroha-modern :is(#screen-exam,#screen-evening,#screen-listening,#screen-study,#screen-library) .iroha-readable-long {
+    text-align:left!important;
+    white-space:pre-line!important;
+    word-break:normal!important;
+    overflow-wrap:break-word!important;
+    line-break:strict;
+    min-width:0;
+    max-width:100%;
+  }
+  html body.iroha-modern #screen-study #qMainText.iroha-readable-long :is(.gm-prompt-ko,.gm-prompt-ja,.gm-word-meaning) {
+    text-align:left!important;
+  }
+  html body.iroha-modern :is(#screen-exam #examView,#screen-evening .iroha-shared-exam-view) .exam-choice:has(.iroha-readable-long),
+  html body.iroha-modern #screen-study #optContainer :is(button,.btn-opt).iroha-readable-long,
+  html body.iroha-modern #screen-listening #listenOptions .listen-opt.iroha-readable-long {
+    text-align:left!important;
+    justify-content:flex-start!important;
+  }
+  /* A/B conversations: stable speaker column; keep each Japanese sentence flowing naturally. */
+  html body.iroha-modern :is(#screen-exam #examView,#screen-evening .iroha-shared-exam-view) .exam-question-card:not(.iroha-listen-gated) .exam-jp.iroha-ab-turns {
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    gap:16px!important;
+    text-align:left!important;
+    white-space:normal!important;
+    padding-bottom:8px;
+  }
+  html body.iroha-modern :is(#screen-exam #examView,#screen-evening .iroha-shared-exam-view) .exam-jp.iroha-ab-turns .iroha-ab-turn {
+    display:grid;
+    grid-template-columns:26px minmax(0,1fr);
+    column-gap:8px;
+    align-items:start;
+    width:100%;
+    min-width:0;
+  }
+  html body.iroha-modern :is(#screen-exam #examView,#screen-evening .iroha-shared-exam-view) .exam-jp.iroha-ab-turns .iroha-ab-label {
+    display:block;
+    font-size:var(--fs-sentence);
+    font-weight:800;
+    line-height:1.75;
+    color:var(--app-muted,#68738b);
+    text-align:left;
+  }
+  html body.iroha-modern :is(#screen-exam #examView,#screen-evening .iroha-shared-exam-view) .exam-jp.iroha-ab-turns .iroha-ab-text {
+    display:block;
+    min-width:0;
+    line-height:1.85;
+    font-size:inherit;
+    text-align:left;
+    word-break:normal;
+    overflow-wrap:break-word;
+  }
+  html body.iroha-modern :is(#screen-exam,#screen-evening,#screen-listening,#screen-study,#screen-library) .iroha-readable-long ruby,
+  html body.iroha-modern :is(#screen-exam,#screen-evening) .iroha-ab-text ruby {
+    white-space:nowrap!important;
+    ruby-position:over;
+  }
+}

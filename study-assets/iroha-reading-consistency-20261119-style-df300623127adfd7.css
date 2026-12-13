@@ -1,0 +1,7 @@
+/* Keep the reading line in layout when its text is hidden. */
+body.furi-off :is(ruby rt,.furi-reading,#screen-evening .evening-reading-context) {
+  visibility:hidden!important;
+}
+ruby rp {
+  display:none!important;
+}

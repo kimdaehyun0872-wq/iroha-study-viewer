@@ -1,0 +1,53 @@
+/* Reuse the normal study screen's fixed shell / independently scrolling body.
+   Previous review route expanded beyond the viewport while the page root
+   was overflow:hidden. Correct the scroll owner, not just the scrollbar. */
+@layer hand-controls {
+  html body.iroha-modern #screen-evening.active.iroha-review-exam {
+    position:fixed!important;
+    inset:0!important;
+    width:100%!important;
+    height:100dvh!important;
+    min-height:0!important;
+    max-height:100dvh!important;
+    display:flex!important;
+    flex-direction:column!important;
+    box-sizing:border-box!important;
+    overflow:hidden!important;
+    padding:0!important;
+    overscroll-behavior:contain!important;
+  }
+  html body.iroha-modern #screen-evening.active.iroha-review-exam > :is(.exam-shell,.rb-study-shell) {
+    display:flex!important;
+    flex-direction:column!important;
+    flex:1 1 0!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    max-height:100%!important;
+    overflow:hidden!important;
+    box-sizing:border-box!important;
+  }
+  html body.iroha-modern #screen-evening.active.iroha-review-exam > :is(.exam-shell,.rb-study-shell) > :is(.exam-view,.iroha-shared-native-listening) {
+    display:block!important;
+    flex:1 1 0!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    overflow-y:auto!important;
+    overflow-x:hidden!important;
+    -webkit-overflow-scrolling:touch!important;
+    touch-action:pan-y!important;
+    overscroll-behavior-y:contain!important;
+    scroll-padding-bottom:112px!important;
+    box-sizing:border-box!important;
+    padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important;
+  }
+  html body.iroha-modern #screen-evening.active.iroha-review-exam :is(.exam-head,.rb-study-head) {
+    flex-shrink:0!important;
+  }
+  html body.iroha-modern #screen-exam.phone-learning-frame .phone-scroll-body,
+  html body.iroha-modern #screen-listening.phone-learning-frame .phone-scroll-body {
+    touch-action:pan-y!important;
+    -webkit-overflow-scrolling:touch!important;
+  }
+}

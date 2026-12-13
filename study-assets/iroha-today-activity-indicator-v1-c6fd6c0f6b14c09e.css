@@ -1,0 +1,18 @@
+#screen-zen .iroha-today-activity {
+  margin-top:8px;
+  padding:8px 12px;
+  border:1px solid #dce3ee;
+  border-radius:11px;
+  background:#f6f8fc;
+  color:#4d5974;
+  font-size:var(--fs-caption);
+  font-weight:600;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+@media (max-width:360px) {
+  #screen-zen .iroha-today-activity {
+    font-size:var(--fs-caption);
+    padding:8px 8px;
+  }
+}

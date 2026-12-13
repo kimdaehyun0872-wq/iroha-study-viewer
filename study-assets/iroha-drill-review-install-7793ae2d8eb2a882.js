@@ -1,0 +1,1 @@
+IROHA_DRILL_REVIEW.install();

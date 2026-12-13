@@ -1,0 +1,6 @@
+@layer hand-controls {
+  #screen-evening.iroha-review-exam :is(.exam-q-meta,.exam-section-title) ruby rt {
+    font-size:var(--fs-ruby)!important;
+    line-height:8.5px!important;
+  }
+}

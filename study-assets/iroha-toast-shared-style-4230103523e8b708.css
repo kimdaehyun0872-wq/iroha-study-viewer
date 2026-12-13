@@ -1,0 +1,55 @@
+/* All four levels share the same dark surface. Only the status symbol changes color. */
+@layer hand-controls {
+  .app-toast__glyph {
+    flex:0 0 22px;
+    display:inline-grid;
+    place-items:center;
+    width:22px;
+    height:22px;
+    border:1.5px solid currentColor;
+    border-radius:50%;
+    font:800 14px/1 var(--font-main,sans-serif);
+    color:var(--toast-symbol,#b8c7ff);
+  }
+  .app-toast__message {
+    min-width:0;
+    flex:1 1 auto;
+    overflow-wrap:anywhere;
+    word-break:keep-all;
+  }
+  .app-toast[data-kind="success"] {
+    --toast-symbol:#92deb5;
+  }
+  .app-toast[data-kind="info"] {
+    --toast-symbol:#b8c7ff;
+  }
+  .app-toast[data-kind="warning"] {
+    --toast-symbol:#ffd18b;
+  }
+  .app-toast[data-kind="error"] {
+    --toast-symbol:#ffadb1;
+  }
+  .app-toast[data-sticky="true"] {
+    pointer-events:auto!important;
+  }
+  .app-toast__close {
+    flex:0 0 44px!important;
+    width:44px!important;
+    height:44px!important;
+    min-height:44px!important;
+    display:grid!important;
+    place-items:center!important;
+    cursor:pointer!important;
+    border:1px solid #ffffff70!important;
+    border-radius:12px!important;
+    background:#ffffff1a!important;
+    color:#ffffff!important;
+    -webkit-text-fill-color:#ffffff!important;
+    font:600 22px/1 var(--font-main,sans-serif)!important;
+    pointer-events:auto!important;
+  }
+  .app-toast__close:focus-visible {
+    outline:2px solid white;
+    outline-offset:2px;
+  }
+}

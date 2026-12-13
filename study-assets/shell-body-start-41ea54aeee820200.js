@@ -1,0 +1,4 @@
+/* Menu: 오늘 · 교재 · 복습 · 자료 · 설정. Each item opens its part directly. */
+window.IROHA_MENU_GO=function(where){var app=window.app;if(!app)return;try{app.closeNavDrawer&&app.closeNavDrawer(true)}catch(e){}
+if(where==="review"){app.switchTab("zen");setTimeout(function(){var b=[].slice.call(document.querySelectorAll("#screen-zen button")).find(function(x){return x.offsetParent&&/오답 복습/.test(x.textContent)});if(b)b.click();},80);return;}
+app.switchTab("practice");setTimeout(function(){if(where==="library"){var d=document.getElementById("studyMaterialsDetails");if(d){d.open=true;d.scrollIntoView({block:"start",behavior:"smooth"});}}else{var h=document.getElementById("textbookSectionTitle");if(h)h.scrollIntoView({block:"start",behavior:"smooth"});}},80);};

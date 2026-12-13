@@ -1,0 +1,50 @@
+@layer iroha-unlayered {
+  #screen-evening .transfer-shell {
+    width:100%;
+    box-sizing:border-box;
+  }
+  #screen-evening .transfer-body {
+    box-sizing:border-box;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+  }
+  #screen-evening .transfer-question {
+    width:100%;
+    min-width:0;
+    box-sizing:border-box;
+  }
+  #screen-evening .transfer-passage {
+    width:100%;
+    min-width:0;
+  }
+  #screen-evening .transfer-passage p,
+  #screen-evening .transfer-answer strong {
+    overflow-wrap:anywhere;
+  }
+  #screen-evening .word-review-grades {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:8px;
+    margin:16px 0 0;
+    width:100%;
+  }
+  #screen-evening .word-review-grades .btn-eval {
+    width:100%;
+    min-width:0;
+    min-height:54px;
+    border-radius:14px;
+    font-size:var(--fs-note);
+    line-height:1.4;
+  }
+  #screen-evening .word-review-grades .btn-eval b {
+    font-weight:750;
+  }
+  #screen-evening .transfer-answer {
+    min-width:0;
+    max-width:100%;
+  }
+  #screen-evening .transfer-question h2 {
+    overflow-wrap:anywhere;
+  }
+}

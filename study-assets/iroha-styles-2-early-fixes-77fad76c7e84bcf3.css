@@ -1,0 +1,1079 @@
+/* 화면 꾸밈 묶음 (iroha-styles-2-early-fixes)
+ * 불러오는 순서: styles-1 → styles-2 → 작은 파일들 → styles-3 → 작은 파일들 → styles-4.
+ * 뒤에 오는 규칙이 앞의 규칙을 덮으므로 파일 순서와 파일 안의 순서를 바꾸지 마세요.
+ * 2026-12-11 정리:
+ *  - 같은 선택자가 여러 곳에 흩어져 있던 규칙을, 화면 결과가 바뀌지 않는 경우에만 처음 나오는 자리로 모았습니다.
+ *  - 한 줄에 뭉쳐 있던 규칙을 속성 하나에 한 줄씩 펼쳤습니다.
+ *  - "원래 파일" 표시는 예전 파일 경계입니다. 어떤 고치기가 어디서 왔는지 찾을 때 참고하세요.
+ * 새 규칙을 넣을 때는 먼저 같은 선택자를 이 파일에서 찾아 그 자리에 넣어 주세요.
+ */
+
+/* ===== 원래 파일: study-assets/iroha-restore-performance-style-f1da38cff405fdef.css ===== */
+html body #iroha-restore-preview .iroha-restore-step {
+  display:inline-block;
+  margin:0 0 4px;
+  padding:3px 8px;
+  border-radius:10px;
+  background:#edf2fa;
+  color:#27466f;
+  font:700 12px/1.5 sans-serif;
+}
+html body #iroha-restore-preview #iroha-restore-stage {
+  font-weight:750;
+  color:#24466e;
+}
+html body #iroha-restore-preview #iroha-restore-size {
+  font-size:var(--fs-caption);
+  line-height:1.6;
+  color:#536377;
+  overflow-wrap:anywhere;
+}
+html body #iroha-restore-preview button:disabled {
+  opacity:.52;
+  cursor:not-allowed;
+}
+
+/* StudyLayout: one viewport owner, one scroll owner, one fixed action dock.
+   The previous CSS gave .exam-shell auto height while its nested .phone-scroll-root
+   used flex-basis:0; the resulting examView was 0px tall in mobile browsers. */
+@layer hand-controls {
+  @media (max-width:900px),(pointer:coarse) {
+    html body.iroha-modern #screen-exam.phone-learning-frame.active,
+    html body.iroha-modern #screen-listening.phone-learning-frame.active {
+      display:flex!important;
+      flex-direction:column!important;
+      align-items:stretch!important;
+      box-sizing:border-box!important;
+      height:100dvh!important;
+      min-height:0!important;
+      padding:env(safe-area-inset-top,0px) 0 0!important;
+    }
+    html body.iroha-modern #screen-exam.phone-learning-frame.active>.exam-shell,
+    html body.iroha-modern #screen-listening.phone-learning-frame.active>.listening-shell {
+      display:flex!important;
+      flex-direction:column!important;
+      align-items:stretch!important;
+      flex:1 1 auto!important;
+      width:100%!important;
+      height:auto!important;
+      min-height:0!important;
+      max-height:none!important;
+      overflow:hidden!important;
+      margin:0!important;
+      padding:0!important;
+    }
+    html body.iroha-modern #screen-exam.phone-learning-frame .exam-head,
+    html body.iroha-modern #screen-listening.phone-learning-frame .rb-study-head {
+      flex:0 0 auto!important;
+      min-height:56px!important;
+      max-height:none!important;
+      margin:0!important;
+      padding:4px 16px!important;
+      box-sizing:border-box!important;
+    }
+    html body.iroha-modern #screen-exam.phone-learning-frame #examView.phone-scroll-root,
+    html body.iroha-modern #screen-listening.phone-learning-frame .study-box.phone-scroll-root {
+      display:flex!important;
+      flex:1 1 auto!important;
+      flex-direction:column!important;
+      width:100%!important;
+      height:auto!important;
+      min-height:0!important;
+      max-height:none!important;
+      overflow:hidden!important;
+      margin:0!important;
+    }
+    html body.iroha-modern #screen-exam.phone-learning-frame #examView>.phone-scroll-body,
+    html body.iroha-modern #screen-listening.phone-learning-frame .study-box>.phone-scroll-body {
+      flex:1 1 auto!important;
+      min-height:0!important;
+      min-width:0!important;
+      overflow-y:auto!important;
+      overflow-x:hidden!important;
+      overscroll-behavior-y:contain!important;
+      -webkit-overflow-scrolling:touch;
+      padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px))!important;
+    }
+    html body.iroha-modern #screen-exam.phone-learning-frame .phone-action-footer,
+    html body.iroha-modern #screen-listening.phone-learning-frame .phone-action-footer,
+    html body.iroha-modern #screen-evening.iroha-review-exam .phone-action-footer {
+      flex:0 0 auto!important;
+      padding-bottom:env(safe-area-inset-bottom,0px)!important;
+    }
+    html body.iroha-modern #screen-exam.phone-learning-frame :is(.exam-jp,.reading-stem,.exam-choice-ja) {
+      line-height:1.95!important;
+      overflow:visible!important;
+    }
+    html body.iroha-modern #screen-exam.phone-learning-frame ruby,
+    html body.iroha-modern #screen-listening.phone-learning-frame ruby {
+      ruby-position:over;
+      overflow:visible!important;
+    }
+    html body.iroha-modern #screen-exam.phone-learning-frame ruby rt,
+    html body.iroha-modern #screen-listening.phone-learning-frame ruby rt {
+      line-height:1.2;
+      white-space:nowrap;
+    }
+  }
+}
+.iroha-car-queue {
+  margin:16px 0;
+  padding:12px 16px;
+  border:1px solid var(--app-line,#e7e3f5);
+  border-radius:14px;
+  background:var(--app-surface,#fff);
+}
+.iroha-car-queue>summary {
+  cursor:pointer;
+  font-weight:700;
+  line-height:1.5;
+}
+.iroha-car-queue-help {
+  font-size:var(--fs-caption);
+  line-height:1.6;
+  color:var(--app-muted,#707887);
+  margin:8px 0;
+}
+.iroha-car-queue-numbers {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:8px;
+  max-height:168px;
+  overflow-y:auto;
+  padding:4px 0 8px;
+}
+.iroha-car-queue-numbers label {
+  display:flex;
+  gap:4px;
+  align-items:center;
+  justify-content:center;
+  border:1px solid var(--app-line,#e7e3f5);
+  border-radius:9px;
+  padding:8px 4px;
+  font-size:var(--fs-note);
+  cursor:pointer;
+}
+.iroha-car-queue-numbers label:has(input:checked) {
+  background:var(--app-accent-soft,#f1eeff);
+  border-color:var(--app-accent,#6c5ce7);
+}
+.iroha-car-queue-numbers input {
+  width:15px;
+  height:15px;
+  accent-color:var(--app-accent,#6c5ce7);
+}
+.iroha-car-queue-run {
+  width:100%;
+  min-height:46px;
+  border-radius:12px;
+  background:var(--app-accent,#6c5ce7);
+  color:#fff;
+  font-weight:700;
+  padding:8px;
+  margin-top:2px;
+}
+.iroha-car-queue-run:disabled {
+  opacity:.48;
+  cursor:not-allowed;
+}
+@media (max-width:370px) {
+  .iroha-car-queue-numbers {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
+}
+
+/* Non-scoring result presentation: Japanese solution and Korean translation only. */
+#screen-exam .exam-feedback .ko,
+#screen-exam .exam-feedback .reading-answer {
+  white-space:pre-line;
+  overflow-wrap:anywhere;
+}
+#screen-study .gm-feedback:empty,
+#screen-study .meaningful-feedback:empty {
+  display:none!important;
+}
+#screen-study .gm-feedback-translation,
+#screen-study .ko {
+  line-height:1.75;
+  white-space:pre-line;
+}
+#screen-exam .feature-inspect-meaning {
+  line-height:1.8;
+  white-space:pre-line;
+}
+
+/* Same 44px back control and 18px inset as the settings/library header. */
+@layer hand-controls {
+  html body.iroha-modern :is(#screen-study .rb-study-head, #screen-listening .rb-study-head, #screen-exam .exam-head) {
+    box-sizing: border-box !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+  html body.iroha-modern :is(#screen-study .rb-study-head, #screen-listening .rb-study-head, #screen-exam .exam-head) > button.btn-back {
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 44px !important;
+    width: 44px !important;
+    min-width: 44px !important;
+    max-width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    margin: 0 !important;
+    padding: 8px !important;
+    border: 0 !important;
+    border-radius: 12px !important;
+    background: var(--app-surface, #fff) !important;
+    color: var(--app-ink, #2a2540) !important;
+    box-shadow: none !important;
+    touch-action: manipulation !important;
+  }
+  html body.iroha-modern :is(#screen-study .rb-study-head, #screen-listening .rb-study-head, #screen-exam .exam-head) > button.btn-back > svg.design-back-icon {
+    display: block !important;
+    flex: 0 0 22px !important;
+    width: 22px !important;
+    height: 22px !important;
+  }
+}
+
+/* Keeps the existing study card style and touch controls unchanged. */
+#screen-study .iroha-polysemy-context,
+#screen-study .iroha-polysemy-related {
+  box-sizing:border-box;
+  max-width:100%;
+  text-align:center;
+  line-height:1.55;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+  color:var(--app-muted,#6b6585);
+}
+#screen-study .iroha-polysemy-context {
+  display:flex;
+  flex-flow:row wrap;
+  align-items:center;
+  justify-content:center;
+  gap:4px 8px;
+  margin:0 auto 4px;
+  padding:0 8px;
+  font-size:var(--fs-caption);
+}
+#screen-study .iroha-polysemy-related {
+  margin:4px auto 0;
+  padding:8px 8px 0;
+  border-top:1px solid var(--app-line,#e6e8ed);
+  font-size:var(--fs-caption);
+}
+#screen-study :is(.iroha-polysemy-context,.iroha-polysemy-related)[hidden] {
+  display:none!important;
+}
+#screen-study .iroha-polysemy-tag {
+  display:inline-block;
+  font-size:var(--fs-caption);
+  color:var(--app-muted,#6b6585);
+  font-weight:700;
+  white-space:nowrap;
+}
+#screen-study .iroha-polysemy-ja {
+  font-size:var(--fs-note);
+  color:var(--app-ink,#202936);
+}
+#screen-study .iroha-polysemy-ja rt {
+  font-size:.58em;
+}
+#screen-study .iroha-polysemy-others {
+  font-weight:500;
+}
+@media(max-height:500px) and (orientation:landscape) {
+  #screen-study .iroha-polysemy-context {
+    font-size:var(--fs-caption);
+    gap:3px 8px;
+    margin:0 auto 1px;
+  }
+  #screen-study .iroha-polysemy-ja {
+    font-size:var(--fs-caption);
+  }
+  #screen-study .iroha-polysemy-related {
+    font-size:var(--fs-caption);
+    margin:2px auto 0;
+    padding-top:3px;
+  }
+}
+
+/* ===== 원래 파일: study-assets/iroha-exam-fullwidth-completion-v1-77cbfd34517bfdb8.css ===== */
+
+/* Four choices use the entire usable width in listening/reading; never truncate Japanese. */
+html body.iroha-modern #screen-exam .exam-question-card,
+html body.iroha-modern #screen-exam #examView {
+  box-sizing:border-box;
+  min-width:0;
+  max-width:100%;
+}
+html body.iroha-modern #screen-exam .exam-question-card .exam-options,
+html body.iroha-modern #screen-exam.exam-learning-fit .exam-options {
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  gap:8px!important;
+  margin-left:0!important;
+  margin-right:0!important;
+  justify-items:stretch!important;
+}
+html body.iroha-modern #screen-exam .exam-options > *,
+html body.iroha-modern #screen-exam .exam-options .exam-choice {
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+}
+html body.iroha-modern #screen-exam .exam-options .exam-choice {
+  min-height:54px!important;
+  padding:12px 16px!important;
+  text-align:left!important;
+  justify-content:flex-start!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+}
+html body.iroha-modern #screen-exam .exam-choice-ja {
+  min-width:0!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  line-height:1.55!important;
+}
+
+/* The photo-listening option had a 42px unused right column. */
+html body.iroha-modern #screen-exam .iroha-photo3-option {
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+}
+html body.iroha-modern #screen-exam .iroha-photo3-option > .exam-choice {
+  width:100%!important;
+  max-width:100%!important;
+}
+
+/* Match the other study-complete cards, without changing recording or navigation actions. */
+html body.iroha-modern #screen-evening .transfer-body:has(.transfer-complete.iroha-shared-completion) {
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:100%!important;
+  padding:16px!important;
+}
+html body.iroha-modern #screen-evening .transfer-complete.iroha-shared-completion {
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:100%!important;
+  background:var(--app-surface,#fff)!important;
+  border:1px solid var(--app-line,#dfe5f0)!important;
+  border-radius:18px!important;
+  padding:28px 16px!important;
+  margin:0!important;
+  text-align:center!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:12px!important;
+}
+html body.iroha-modern #screen-evening .iroha-shared-completion .iroha-completion-check {
+  display:flex;
+  width:44px;
+  height:44px;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto 2px;
+  border-radius:50%;
+  background:#e8f3ec;
+  color:#26834e;
+  font-size:var(--fs-title);
+  font-weight:700;
+}
+html body.iroha-modern #screen-evening .iroha-shared-completion h2 {
+  margin:0!important;
+  color:var(--app-ink,#1e293b)!important;
+  font-size:var(--fs-title)!important;
+  line-height:1.35!important;
+  font-weight:800!important;
+}
+html body.iroha-modern #screen-evening .iroha-shared-completion p {
+  margin:0 0 8px!important;
+  color:var(--app-muted,#68758c)!important;
+  font-size:var(--fs-note)!important;
+  line-height:1.65!important;
+}
+html body.iroha-modern #screen-evening .iroha-shared-completion .iroha-completion-actions {
+  display:grid!important;
+  width:100%!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:8px!important;
+  margin-top:8px!important;
+}
+html body.iroha-modern #screen-evening .iroha-shared-completion .iroha-completion-actions button {
+  box-sizing:border-box!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  max-width:none!important;
+  min-height:52px!important;
+  margin:0!important;
+  padding:12px 16px!important;
+  border-radius:13px!important;
+  font-size:var(--fs-body)!important;
+  font-weight:700!important;
+}
+html body.iroha-modern #screen-evening .iroha-shared-completion .iroha-completion-actions .transfer-secondary {
+  border:1px solid var(--app-line,#dce3ef)!important;
+  background:var(--app-surface,#fff)!important;
+  color:var(--design-accent,#6c5ce7)!important;
+}
+html body.iroha-modern #screen-evening .iroha-shared-completion .iroha-completion-actions .transfer-primary {
+  border:1px solid var(--design-accent,#6c5ce7)!important;
+  background:var(--design-accent,#6c5ce7)!important;
+  color:#fff!important;
+}
+
+/* A single results-card container for regular vocabulary completion.
+   Preserve the mock-result presentation and all existing element IDs / actions. */
+html body.iroha-modern #complete-overlay:not(.mock-result-mode) {
+  justify-content:flex-start;
+  align-items:center;
+  gap:0;
+  padding:24px 16px;
+}
+html body.iroha-modern #complete-overlay:not(.mock-result-mode) .iroha-shared-complete-panel {
+  width:min(100%,420px);
+  max-width:100%;
+  min-width:0;
+  box-sizing:border-box;
+  background:var(--app-surface,#fff);
+  border:1px solid var(--app-line,#dfe5f0);
+  border-radius:18px;
+  padding:24px 16px;
+  display:flex;
+  align-items:center;
+  text-align:center;
+  flex-direction:column;
+  gap:4px;
+}
+html body.iroha-modern #complete-overlay:not(.mock-result-mode) .iroha-shared-complete-panel .complete-emoji {
+  width:52px;
+  height:52px;
+  border-radius:16px;
+  flex-shrink:0;
+  margin:0 auto 12px;
+  background:#f1eeff;
+  color:#6c5ce7;
+}
+html body.iroha-modern #complete-overlay:not(.mock-result-mode) .iroha-shared-complete-panel .complete-title {
+  margin:0 0 8px;
+  color:var(--app-ink,#2a2540);
+  font-size:var(--fs-title);
+  line-height:1.35;
+}
+html body.iroha-modern #complete-overlay:not(.mock-result-mode) .iroha-shared-complete-panel .complete-sub {
+  margin:0 0 16px;
+  color:var(--app-muted,#6b788e);
+  font-size:var(--fs-note);
+}
+html body.iroha-modern #complete-overlay:not(.mock-result-mode) .iroha-shared-complete-panel .complete-stats {
+  width:100%;
+  max-width:100%;
+  margin:0 0 12px;
+}
+html body.iroha-modern #complete-overlay:not(.mock-result-mode) .iroha-shared-complete-panel .complete-stat {
+  background:#f7f5ff;
+  border-radius:12px;
+  border:0;
+  padding:12px 8px;
+}
+html body.iroha-modern #complete-overlay:not(.mock-result-mode) .iroha-shared-complete-panel button:not([hidden]) {
+  width:100%;
+  max-width:100%;
+  min-height:50px;
+  box-sizing:border-box;
+}
+
+/* The cumulative diagnostic uses the original compact result arrangement. */
+html body.iroha-modern #complete-overlay.mock-result-mode>.iroha-shared-complete-panel {
+  display:contents;
+}
+
+/* The reverse-recall voice action is blocked in JS until the answer is shown.
+   Keep the visual control in sync with that policy; earlier layered !important
+   button styling could override the existing inline display:none. */
+@layer hand-controls {
+  html body #screen-study.active.iroha-reverse:not(.iroha-revealed) button#btnSpeaker {
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+}
+
+/* Keep the next-question action away from the browser toolbar, including landscape and iOS safe areas.
+   The previous late rule used padding-bottom:env(...) and erased the normal 12px breathing room. */
+@layer hand-controls {
+  html body.iroha-modern #screen-exam.phone-learning-frame .phone-action-footer,
+  html body.iroha-modern #screen-listening.phone-learning-frame .phone-action-footer,
+  html body.iroha-modern #screen-evening.iroha-review-exam .phone-action-footer {
+    padding-bottom:calc(16px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  @layer hand-controls {
+    html body.iroha-modern #screen-exam.phone-learning-frame .phone-action-footer,
+    html body.iroha-modern #screen-listening.phone-learning-frame .phone-action-footer {
+      padding-bottom:calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+  }
+}
+#screen-zen.iroha-grouped-home .required-progress .iroha-all-task-header {
+  margin: 0;
+  color: var(--app-ink,#202b41);
+  font-size: var(--fs-sentence);
+  font-weight: 700;
+}
+#screen-zen.iroha-grouped-home .iroha-mandatory-progress {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 8px 0 8px;
+  color: var(--app-muted,#6b6585);
+  font-size: var(--fs-note);
+  line-height: 1.5;
+}
+#screen-zen.iroha-grouped-home .iroha-mandatory-progress b {
+  color: var(--app-accent,#6c5ce7);
+  font-weight: 700;
+}
+#screen-zen.iroha-grouped-home .iroha-remaining-title {
+  margin: 4px 0 0;
+  color: var(--app-ink,#202b41);
+  font-size: var(--fs-word);
+  line-height: 1.3;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+#screen-exam .iroha-all-choice-meaning,
+.iroha-all-choice-meaning {
+  margin:16px 0;
+  padding:16px;
+  border:1px solid var(--app-line,#e7e3f5);
+  border-radius:13px;
+  background:var(--app-bg,#fafafa);
+  color:var(--app-ink,#252c36);
+  text-align:left;
+}
+.iroha-all-choice-meaning h3 {
+  margin:0 0 8px;
+  font-size:var(--fs-note);
+  font-weight:800;
+  line-height:1.5;
+}
+.iroha-all-choice-meaning .iroha-passage-ko {
+  margin:0 0 12px;
+  font-size:var(--fs-note);
+  line-height:1.65;
+  white-space:pre-wrap;
+}
+.iroha-all-choice-meaning .iroha-choice-row {
+  display:flex;
+  gap:8px;
+  margin:8px 0;
+  padding:8px;
+  border:1px solid transparent;
+  border-radius:9px;
+  font-size:var(--fs-note);
+  line-height:1.6;
+  overflow-wrap:anywhere;
+}
+.iroha-all-choice-meaning .iroha-choice-row.is-answer {
+  border-color:var(--app-accent,#6c5ce7);
+  background:rgba(88,96,210,.075);
+}
+.iroha-all-choice-meaning .iroha-choice-letter {
+  width:20px;
+  flex:none;
+  font-weight:800;
+}
+.iroha-all-choice-meaning .iroha-choice-label {
+  font-size:var(--fs-caption);
+  color:var(--app-muted,#626b75);
+}
+.iroha-all-choice-meaning .iroha-corrected {
+  margin:12px 0 0;
+  padding-top:8px;
+  border-top:1px solid var(--app-line,#e7e3f5);
+  font-size:var(--fs-note);
+  line-height:1.7;
+  overflow-wrap:anywhere;
+}
+.iroha-all-choice-meaning .iroha-corrected strong {
+  display:block;
+  margin-bottom:3px;
+}
+
+/* ===== 원래 파일: study-assets/iroha-20261123-evening-review-master-fix-f7f996d993b86a8f.css ===== */
+@layer hand-controls {
+  html body.iroha-modern #screen-evening .transfer-feedback.is-correct {
+    background:#eaf8ef!important;
+    border:2px solid #25804e!important;
+  }
+  html body.iroha-modern #screen-evening .transfer-feedback.is-wrong {
+    background:#fff0ef!important;
+    border:2px solid #bf4545!important;
+  }
+  html body.iroha-modern #screen-evening .evening-graded-options {
+    display:grid;
+    gap:8px;
+    margin:16px 0;
+  }
+  html body.iroha-modern #screen-evening .evening-graded-option {
+    display:grid;
+    grid-template-columns:32px minmax(0,1fr);
+    gap:8px;
+    align-items:center;
+    min-height:51px;
+    padding:12px 12px;
+    background:#fff!important;
+    border:1px solid #e7e3f5;
+    border-radius:12px;
+    overflow-wrap:anywhere;
+  }
+  html body.iroha-modern #screen-evening .evening-graded-option.is-answer {
+    background:#d9f4e3!important;
+    border:2px solid #22824b!important;
+  }
+  html body.iroha-modern #screen-evening .evening-graded-option.is-selected-wrong {
+    background:#ffe1e1!important;
+    border:2px solid #bf3c3c!important;
+  }
+  html body.iroha-modern #screen-evening .evening-grade-index {
+    font-size:var(--fs-caption);
+    font-weight:800;
+  }
+  html body.iroha-modern #screen-evening .evening-grade-jp {
+    min-width:0;
+    font-size:var(--fs-body);
+    line-height:2.1;
+  }
+  html body.iroha-modern #screen-evening .evening-grade-label {
+    grid-column:2;
+    font-size:var(--fs-caption);
+    color:inherit;
+  }
+  html body.iroha-modern #screen-evening .evening-grade-head {
+    font-size:var(--fs-sentence);
+    margin:0 0 8px;
+  }
+  html body.iroha-modern #screen-evening .evening-corrected-context {
+    margin:16px 0;
+    padding:12px;
+    border:1px solid #d9e2ec;
+    border-radius:12px;
+    background:#fff;
+  }
+  html body.iroha-modern #screen-evening .evening-corrected-context p {
+    font-size:var(--fs-body);
+    line-height:2.2;
+  }
+  html body.iroha-modern #screen-evening .iroha-choice-row.is-answer {
+    background:#d9f4e3!important;
+    border:1px solid #22824b!important;
+  }
+  html body.iroha-modern #screen-evening .iroha-choice-row.is-chosen-wrong {
+    background:#ffe1e1!important;
+    border:1px solid #bf3c3c!important;
+  }
+  html body.iroha-modern #screen-evening .evening-audio-shell {
+    display:grid;
+    gap:3px;
+    width:100%;
+  }
+  html body.iroha-modern #screen-evening .evening-audio-status {
+    display:block;
+    min-height:18px;
+    font-size:var(--fs-caption);
+    color:var(--app-muted,#667085);
+    line-height:1.4;
+  }
+  html body.iroha-modern #screen-evening button.evening-audio[disabled] {
+    opacity:.65!important;
+  }
+}
+@layer hand-controls {
+  html body.iroha-modern #screen-evening .evening-reading-context {
+    margin:8px 0 16px;
+    padding:12px 16px;
+    border:1px solid var(--app-line,#e7e3f5);
+    border-radius:12px;
+    background:var(--app-surface,#fff);
+    font-size:var(--fs-note);
+    line-height:2;
+  }
+  html body.iroha-modern #screen-evening .evening-reading-context b {
+    display:block;
+    font-size:var(--fs-caption);
+    margin-bottom:4px;
+  }
+  html body.iroha-modern #screen-evening .evening-reading-context p {
+    line-height:2.25;
+    word-break:keep-all;
+  }
+}
+@layer hand-controls {
+  /* Screen parity: same exam renderer, same dimensions/typography, same controls. */
+  #screen-evening.iroha-review-exam {
+    padding:0!important;
+    max-width:none!important;
+  }
+  #screen-evening.iroha-review-exam>.exam-shell {
+    width:100%!important;
+    max-width:none!important;
+    margin:0!important;
+    padding:0!important;
+    display:flex!important;
+    flex-direction:column!important;
+    min-width:0;
+  }
+  #screen-evening.iroha-review-exam>.exam-shell>.exam-head {
+    box-sizing:border-box!important;
+    display:grid!important;
+    grid-template-columns:44px minmax(0,1fr) 94px!important;
+    gap:12px!important;
+    width:100%!important;
+    min-height:56px!important;
+    height:auto!important;
+    align-items:center!important;
+    margin:8px 0 0!important;
+    padding:4px 16px!important;
+  }
+  #screen-evening.iroha-review-exam .iroha-shared-exam-view.exam-view {
+    box-sizing:border-box!important;
+    display:block!important;
+    width:100%!important;
+    padding:16px 16px 0!important;
+    margin:0!important;
+    min-width:0!important;
+  }
+  #screen-evening.iroha-review-exam .exam-section-title {
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:4px!important;
+    margin:0 0 16px!important;
+    padding:0!important;
+    width:100%!important;
+  }
+  #screen-evening.iroha-review-exam .exam-section-title>span {
+    font-size:var(--fs-caption)!important;
+  }
+  #screen-evening.iroha-review-exam .exam-question-card {
+    box-sizing:border-box!important;
+    display:flex!important;
+    flex-direction:column!important;
+    gap:12px!important;
+    padding:16px!important;
+    width:100%!important;
+    min-height:0!important;
+    margin:0!important;
+  }
+  #screen-evening.iroha-review-exam .exam-jp.reading-stem {
+    font-size:var(--fs-title)!important;
+    font-weight:550!important;
+    line-height:1.95!important;
+    white-space:pre-line!important;
+  }
+  #screen-evening.iroha-review-exam .exam-options {
+    box-sizing:border-box!important;
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:8px!important;
+    width:100%!important;
+  }
+  #screen-evening.iroha-review-exam .exam-options[hidden] {
+    display:none!important;
+  }
+  #screen-evening.iroha-review-exam .exam-choice {
+    box-sizing:border-box!important;
+    display:flex!important;
+    align-items:center!important;
+    width:100%!important;
+    min-height:0!important;
+    padding:12px 16px!important;
+    gap:12px!important;
+  }
+  #screen-evening.iroha-review-exam .reading-answer,
+  #screen-evening.iroha-review-exam .ko {
+    white-space:pre-line;
+  }
+  #screen-evening.iroha-review-exam .iroha-unified-audio {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-wrap:wrap;
+  }
+  #screen-evening.iroha-review-exam .evening-audio-status {
+    font-size:var(--fs-caption);
+    color:var(--app-muted,#6b6585);
+  }
+  #screen-evening .rb-study-shell.listening-shell {
+    width:100%;
+    max-width:100%;
+    margin:0 auto;
+    box-sizing:border-box;
+    min-width:0;
+  }
+  #screen-evening .iroha-shared-native-listening {
+    width:100%;
+    padding:0;
+  }
+  #screen-evening .iroha-shared-native-listening .listen-stage {
+    width:100%;
+  }
+  #screen-evening .iroha-shared-native-listening .listen-script:not([style*="display: block"]) {
+    display:none!important;
+  }
+  #screen-evening .listen-options .listen-opt.correct {
+    background:#e5f6eb!important;
+    border-color:#6cbd85!important;
+    color:#1a6b3d!important;
+  }
+  #screen-evening .listen-options .listen-opt.wrong {
+    background:#fdeaea!important;
+    border-color:#dd7979!important;
+    color:#962d2d!important;
+  }
+  #screen-evening .iroha-unified-listening-settings {
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    align-items:center;
+    margin:0 0 12px;
+  }
+  #screen-evening .iroha-unified-listening-settings>span {
+    flex:1 1 100%;
+    font-size:var(--fs-caption);
+  }
+  #screen-evening .iroha-unified-listening-settings>button {
+    min-height:44px;
+    border-radius:10px;
+    padding:8px 12px;
+  }
+  #screen-evening .exam-row-actions {
+    padding-bottom:max(16px,env(safe-area-inset-bottom));
+  }
+  #screen-evening.iroha-review-exam .exam-head>.design-header-original {
+    display:none!important;
+  }
+  #screen-evening.iroha-review-exam .exam-head>.design-header-progress {
+    display:grid!important;
+    grid-column:2!important;
+    min-width:0!important;
+    grid-template-columns:minmax(0,1fr) auto!important;
+    grid-template-rows:auto auto!important;
+    gap:3px 8px!important;
+    align-items:center!important;
+  }
+  #screen-evening.iroha-review-exam .exam-head>.design-header-progress>.design-header-title {
+    grid-column:1!important;
+    grid-row:1!important;
+  }
+  #screen-evening.iroha-review-exam .exam-head>.design-header-progress>.design-header-count {
+    grid-column:2!important;
+    grid-row:1!important;
+  }
+  #screen-evening.iroha-review-exam .exam-head>.design-header-progress>.design-header-phase {
+    grid-column:1 / -1!important;
+    grid-row:2!important;
+  }
+  #screen-evening.iroha-review-exam .exam-head>.btn-back {
+    box-sizing:border-box!important;
+    grid-column:1!important;
+    width:44px!important;
+    min-width:44px!important;
+    max-width:44px!important;
+    flex:0 0 44px!important;
+  }
+  #screen-evening.iroha-review-exam .exam-section-title h2:focus {
+    outline:none!important;
+  }
+  #screen-evening.iroha-review-exam .exam-choice .exam-choice-ja {
+    min-height:0!important;
+    font-size:var(--fs-sentence)!important;
+    font-weight:500!important;
+    line-height:1.95!important;
+  }
+  #screen-evening.iroha-review-exam .exam-choice .iroha-photo3-letter {
+    flex:0 0 21px!important;
+    min-width:21px!important;
+    max-width:21px!important;
+  }
+}
+#screen-evening.iroha-review-exam .exam-jp {
+  overflow-wrap:break-word!important;
+}
+#screen-evening.iroha-review-exam .iroha-source-photo {
+  box-sizing:border-box!important;
+  display:grid!important;
+  place-items:center!important;
+  background:rgb(244,245,246)!important;
+  border-radius:12px!important;
+  padding:8px!important;
+  margin:12px 0 16px!important;
+  text-align:center!important;
+}
+#screen-evening.iroha-review-exam .iroha-source-photo img {
+  display:block!important;
+  max-width:100%!important;
+  max-height:320px!important;
+  width:auto!important;
+  height:auto!important;
+  object-fit:contain;
+  margin:0 auto!important;
+}
+#screen-evening.iroha-review-exam .iroha-photo3-scene {
+  display:grid!important;
+  grid-template-columns:1fr!important;
+  min-height:63px!important;
+  margin:12px 0!important;
+}
+#screen-evening.iroha-review-exam .ui-speed span {
+  font-size:var(--fs-caption)!important;
+  line-height:18px!important;
+}
+#screen-evening.iroha-review-exam .iroha-listen-controls>span {
+  font-size:var(--fs-caption)!important;
+  line-height:12.5px!important;
+}
+#screen-evening.iroha-review-exam .iroha-listen-controls {
+  gap:8px!important;
+  justify-content:flex-start!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+}
+#screen-evening.iroha-review-exam .iroha-unified-audio {
+  display:block!important;
+  align-items:normal!important;
+}
+#screen-evening.iroha-review-exam .evening-audio-status:empty {
+  display:none!important;
+}
+#screen-evening.iroha-review-exam .iroha-show-listen-options {
+  margin-top:12px!important;
+  margin-bottom:12px!important;
+}
+#screen-evening.iroha-review-exam .exam-audio,
+#screen-evening.iroha-review-exam .iroha-photo3-all-audio {
+  display:inline-flex!important;
+  background:#f1eeff!important;
+  color:#6c5ce7!important;
+}
+#screen-evening.iroha-review-exam .exam-choice-ja {
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Malgun Gothic','Noto Sans KR',sans-serif!important;
+}
+#screen-evening.iroha-review-exam .exam-jp ruby rt,
+#screen-evening.iroha-review-exam .exam-choice-ja ruby rt {
+  font-size:var(--fs-caption)!important;
+  line-height:1.2!important;
+}
+.jp-homonym-context {
+  margin:8px auto 4px;
+  max-width:100%;
+  padding:8px 12px;
+  background:var(--app-soft,#f5f7fa);
+  border:1px solid var(--app-line,#dde4e8);
+  border-radius:12px;
+  text-align:left;
+  line-height:1.75;
+  box-sizing:border-box;
+  color:var(--app-ink,#283244);
+}
+.jp-homonym-context small {
+  display:block;
+  color:var(--app-muted,#657181);
+  font-size:var(--fs-caption);
+  font-weight:600;
+  margin-bottom:4px;
+}
+.jp-homonym-example {
+  font-size:var(--fs-sentence);
+  overflow-wrap:anywhere;
+  line-height:1.8;
+  font-weight:550;
+}
+.jp-homonym-example rt {
+  font-size:.55em;
+  line-height:1;
+}
+#irohaHomonymToggle {
+  min-width:72px;
+}
+html body.iroha-modern #screen-zen .iroha-home-group .home-count-summary[hidden] {
+  display:none!important;
+}
+@media(prefers-reduced-motion:reduce) {
+  body.iroha-modern .screen,
+  body.iroha-modern .complete-overlay,
+  body.iroha-modern .modal-content {
+    animation:none!important;
+    transition:none!important;
+  }
+}
+@media (max-width:900px),(pointer:coarse) {
+  html body.iroha-modern :is(.modal-overlay,.lib-ch-drawer-overlay,#irohaMenuBackdrop) {
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+  }
+}
+
+/* Presentation only. Keep all controls, results, audio and grading handlers. */
+@layer hand-controls {
+  html body.iroha-modern #screen-zen #irohaTodayActivity[hidden] {
+    display:none!important;
+  }
+  html body.iroha-modern :is(#screen-study .eval-grid,#screen-evening .word-review-grades) .btn-eval {
+    min-height:56px!important;
+    padding:8px 8px!important;
+    border-radius:14px!important;
+  }
+  html body.iroha-modern :is(#screen-study .eval-grid,#screen-evening .word-review-grades) .btn-eval b {
+    font-size:var(--fs-note)!important;
+    font-weight:600!important;
+    line-height:1.4!important;
+    word-break:keep-all;
+  }
+  html body.iroha-modern :is(#screen-exam .exam-complete,#screen-evening .transfer-complete,#complete-overlay:not(.mock-result-mode) .iroha-shared-complete-panel) :is(h1,h2,.complete-title) {
+    font-size:var(--fs-title)!important;
+    line-height:1.4!important;
+    word-break:keep-all;
+  }
+  html body.iroha-modern :is(#screen-exam .exam-complete,#screen-evening .transfer-complete,#complete-overlay:not(.mock-result-mode) .iroha-shared-complete-panel) :is(p,.complete-sub) {
+    font-size:var(--fs-note)!important;
+    line-height:1.55!important;
+    word-break:keep-all;
+  }
+  html body.iroha-modern :is(#screen-exam .exam-complete,#screen-evening .transfer-complete,#complete-overlay:not(.mock-result-mode) .iroha-shared-complete-panel) button:not([hidden]) {
+    min-height:52px!important;
+    border-radius:14px!important;
+  }
+  @media(max-width:360px) {
+    html body.iroha-modern :is(#screen-study .eval-grid,#screen-evening .word-review-grades) .btn-eval b {
+      font-size:var(--fs-caption)!important;
+    }
+  }
+  @media(max-height:480px) and (orientation:landscape) {
+    html body.iroha-modern :is(#screen-study .eval-grid,#screen-evening .word-review-grades) .btn-eval {
+      min-height:52px!important;
+      padding:8px 8px!important;
+    }
+  }
+}
