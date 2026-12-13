@@ -89,7 +89,7 @@ button:disabled { opacity: .64; cursor: default; }
 .choices button[data-state=wrong] { border-color: var(--red-line); background: var(--red-bg); color: var(--red); }
 .choices button:disabled { opacity: 1; }
 .choices:empty, #hint[hidden] + .choices[data-done] { display: none; }
-.verdict { margin: 0 0 8px; font: 400 1.15rem/1.4 var(--font-game); }
+.verdict { margin: 14px 0 8px; font: 400 1.15rem/1.4 var(--font-game); }
 .verdict[data-ok=true] { color: var(--right); } .verdict[data-ok=false] { color: var(--red); }
 .bridge { display: grid; gap: 8px; margin-top: 12px; text-align: left; }
 .bridge:empty, .family:empty, .chosen-note:empty { display: none; }
@@ -106,14 +106,14 @@ button:disabled { opacity: .64; cursor: default; }
 
 /* Choices covered until the reader has tried to recall (2026-12-06). */
 .choices[data-covered=true] { grid-template-columns: 1fr; }
-.choices .choices-cover { min-height: 120px; border: 1.5px dashed var(--line); background: var(--bg); color: var(--muted); font-size: var(--fs-body); font-weight: 600; }
+.choices .choices-cover { min-height: 120px; border: 2px solid var(--line); border-bottom-width: 4px; background: var(--accent-soft); color: var(--accent); font-size: var(--fs-body); font-weight: 700; }
 
 /* Reading split line and mistake-type practice (2026-12-06). */
 .split-line { margin: 4px 0 0; text-align: center; font-size: var(--fs-body); color: var(--muted); }
 .split-line b { color: var(--ink, inherit); font-weight: 700; }
 .split-line mark { background: none; color: var(--accent); font-weight: 700; }
 .bridge:has(.split-line) { display: block; margin-top: 8px; }
-.reason-sets { margin-bottom: 12px; padding: 12px 14px; border: 2px solid var(--line); border-radius: 18px; background: var(--card, #fff); }
+.reason-sets { margin: 16px 0 0; padding: 12px 14px; border: 2px solid var(--line); border-bottom-width: 5px; border-radius: 18px; background: var(--card, #fff); }
 .reason-sets[hidden] { display: none; }
 .reason-sets h2 { margin: 0 0 8px; font-size: var(--fs-body); }
 .reason-row { display: flex; flex-wrap: wrap; gap: 8px; }

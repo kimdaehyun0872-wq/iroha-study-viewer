@@ -89,10 +89,10 @@ ${SCR.slice(0,3).map(s => `${s} .study-disclosure>summary`).join(',')}{${title};
 
 /* 교재 */
 #screen-practice .iroha-choice-section,#screen-practice .iroha-choice-section.study-disclosure{background:none${I};border:0${I};border-radius:0${I};box-shadow:none${I};padding:0${I};margin:0 0 20px${I};overflow:visible${I}}
-#screen-practice .study-disclosure>summary{${title};font-size:1.1rem${I};padding:4px 2px 10px${I};cursor:pointer${I}}
+#screen-practice .study-disclosure>summary{${title};font-size:1.1rem${I};padding:4px 4px 10px${I};cursor:pointer${I}}
 #screen-practice #studyMaterialsDetails>summary{pointer-events:none${I};cursor:default${I};list-style:none${I};min-height:0${I};margin:0${I}}
 #screen-practice #studyMaterialsDetails>summary::after,#screen-practice #studyMaterialsDetails>summary::-webkit-details-marker{display:none${I};content:none${I}}
-#screen-practice .iroha-choice-heading h2{${title};font-size:1.1rem${I}}
+#screen-practice .iroha-choice-heading h2{${title};font-size:1.1rem${I};padding:0 4px${I}}
 #screen-practice .iroha-choice-heading span{color:${C.sub}${I};font-weight:700${I}}
 #screen-practice .app-textbook-button{${primary};padding:14px 16px${I}}
 #screen-practice .app-textbook-button *{color:#fff${I}}
