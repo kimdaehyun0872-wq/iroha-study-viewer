@@ -157,7 +157,7 @@
   const title=panel.querySelector(':scope > .set-group-title');const select=panel.querySelector('#jaVoiceSelect');if(!select)return;
   let status=panel.querySelector('#studyVoiceModeStatus');if(!status){status=document.createElement('p');status.id='studyVoiceModeStatus';status.className='study-voice-mode';status.setAttribute('role','status');title?.after(status);}
   const paintCatalog=()=>{
-   status.textContent=catalogState==='loading'?'학습 음원 준비 중':index.clips.length?'준비된 학습 음원 사용 · 없는 항목은 기기 음성':'학습 음성을 끄면 기기 음성으로 읽어요';
+   status.textContent=catalogState==='loading'?'학습 음원 준비 중':'';status.hidden=!status.textContent;
    panel.querySelector('#studyVoiceCredit')?.remove();
   };
   if(!status.dataset.catalogBound){status.dataset.catalogBound='true';document.addEventListener('study-voice-catalog',paintCatalog);}

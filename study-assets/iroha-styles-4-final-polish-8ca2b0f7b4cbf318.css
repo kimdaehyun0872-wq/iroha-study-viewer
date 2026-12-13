@@ -3090,3 +3090,31 @@ html body.iroha-modern :is(#screen-exam.exam-reading,#screen-evening.exam-readin
     margin:0!important;
   }
 }
+@layer hand-controls {
+  html.iroha-app-layout body.iroha-modern #screen-settings.active #settingsArea > .iroha-settings-tabs {
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    background:#F7F5FF!important;
+  }
+  #screen-settings #studyScopeDetails > summary .ui-section-state { display:none!important; }
+  #screen-settings #irohaHomonymSettingGroup {
+    background:transparent!important;border:0!important;box-shadow:none!important;
+    padding:0!important;margin:0!important;border-radius:0!important;
+  }
+  #screen-settings #irohaHomonymSettingGroup > .audio-policy-row:last-child { border-bottom:0!important; }
+  #screen-settings #furiganaModeEnabled { accent-color:#6C5CE7; width:20px; height:20px; }
+  #screen-settings #studyNeuralVoice .study-neural-controls {
+    display:grid!important;gap:10px!important;margin:4px 0 10px!important;
+  }
+  #screen-settings #studyNeuralVoice .study-neural-voice-name { font-weight:700!important;color:#2A2540!important; }
+  #screen-settings #studyNeuralVoice .study-neural-controls > label {
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:6px!important;
+    font-weight:700!important;color:#2A2540!important;
+  }
+  #screen-settings #studyNeuralVoice .study-neural-controls select {
+    -webkit-appearance:none!important;appearance:none!important;width:100%!important;max-width:none!important;
+    height:46px!important;padding:0 14px!important;border:2px solid #E7E3F5!important;border-radius:14px!important;
+    background:#fff!important;color:#2A2540!important;font:inherit!important;font-weight:700!important;
+  }
+  #screen-settings #studyNeuralVoice .study-voice-credit { font-size:.78rem!important;color:#6B6585!important;margin:8px 0 0!important; }
+  #screen-settings #studyNeuralStatus { font-size:.84rem!important;color:#6B6585!important; }
+}

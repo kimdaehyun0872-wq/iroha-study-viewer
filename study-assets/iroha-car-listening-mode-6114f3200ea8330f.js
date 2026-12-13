@@ -515,7 +515,7 @@ function addEntry() {
     entry.appendChild(button);
   }
   const saved=savedFor(unit),label=entry.querySelector('[data-car-action="start"] b');
-  if(label)label.textContent=saved?'차에서 듣기 · '+(saved.index+1)+'번부터':'차에서 듣기';
+  if(label)label.textContent=saved&&saved.index>0?'차에서 듣기 · '+(saved.index+1)+'번부터':'차에서 듣기';
 }
 window.IROHA_COMMANDS.extend(exam, 'render', 'car-listening:render', previous=>function () {
   if (this.view === SCREEN) return render();

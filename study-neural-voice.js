@@ -14,7 +14,7 @@
   label.hidden=list.length===1;one.hidden=list.length!==1;one.textContent=list.length===1?'목소리 · '+list[0].label:'';
   const credit=panel.querySelector('#studyNeuralCredit'),c=window.IROHA_VOICE_AUDIO?.credit?.()||'';credit.hidden=!c;credit.textContent=c?'음성 출처 · '+c:'';
   const miss=window.IROHA_VOICE_AUDIO?.missingList?.()||[],mbox=panel.querySelector('#studyNeuralMissing');mbox.hidden=!miss.length;panel.querySelector('#studyNeuralMissingText').textContent=miss.length?'학습 음성이 없어 기기 음성으로 읽은 문장 '+miss.length+'개가 기록됐어요. 목록을 복사해서 Claude에게 보내 주면 다음 음성 만들기에 넣어요.':'';btn.setAttribute('aria-checked',String(enabled()));
-  panel.querySelector('#studyNeuralStatus').textContent=enabled()?(voices().length===1?voices()[0].label+' 목소리로 읽어요. ':'준비된 학습 음성으로 읽어요. ')+'청해는 교재 원음과 기존 방식 그대로예요. 혹시 녹음이 없는 문장이 나오면 기기 음성으로 읽고 아래에 기록돼요.':'꺼져 있어서 모든 문장을 기기 음성으로 읽어요.';
+  panel.querySelector('#studyNeuralStatus').textContent=enabled()?'청해는 교재 원음을 그대로 써요.':'꺼져 있으면 기기 음성으로 읽어요.';
   const state=window.IROHA_VOICE_AUDIO?.catalogState?.();
   sample.hidden=!enabled();sample.disabled=sample.dataset.playing==='true'||state==='loading';
   if(sample.dataset.playing!=='true')sample.textContent=state==='loading'?'학습 음성 준비 중…':state==='error'?'음성 목록 다시 불러오기':'학습 음성 들어보기';

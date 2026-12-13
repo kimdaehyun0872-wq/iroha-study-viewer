@@ -166,10 +166,12 @@ ${SCR.slice(0,3).map(s => `${s} .study-disclosure>summary`).join(',')}{${title};
 :is(#screen-library,#screen-exam) :is(.lib-mask.reveal,.exam-vocab-mask.reveal){background:${C.bg}${I};color:${C.ink}${I}}
 :is(#screen-library,#screen-exam) :is(.lib-mask.reveal,.exam-vocab-mask.reveal) span{color:${C.ink}${I}}
 #screen-library .chat-msg .chat-avatar{display:none${I}}
-:is(#iroha-voice-advanced,.iroha-question-review,.iroha-listening-other-choices,.ct-guide)>summary{display:flex${I};align-items:center${I};justify-content:space-between${I};gap:12px${I};list-style:none${I};min-height:44px${I};padding:10px 0${I};cursor:pointer${I};color:${C.pur}${I};font-weight:800${I};font-size:.92rem${I}}
-:is(#iroha-voice-advanced,.iroha-question-review,.iroha-listening-other-choices,.ct-guide)>summary::-webkit-details-marker{display:none${I}}
-:is(#iroha-voice-advanced,.iroha-question-review,.iroha-listening-other-choices,.ct-guide)>summary::after{content:""${I};flex:none${I};width:8px${I};height:8px${I};margin:0 6px 4px 0${I};border-right:2.5px solid currentColor${I};border-bottom:2.5px solid currentColor${I};transform:rotate(45deg)${I};transition:transform .2s${I}}
-:is(#iroha-voice-advanced,.iroha-question-review,.iroha-listening-other-choices,.ct-guide)[open]>summary::after{transform:rotate(-135deg)${I};margin:4px 6px 0 0${I}}
+:is(#iroha-voice-advanced,#studyDeviceVoiceSettings,#studyScopeDetails,.iroha-question-review,.iroha-listening-other-choices,.ct-guide)>summary{display:flex${I};align-items:center${I};justify-content:space-between${I};gap:12px${I};list-style:none${I};min-height:44px${I};padding:10px 0${I};cursor:pointer${I};color:${C.pur}${I};font-weight:800${I};font-size:.92rem${I}}
+:is(#iroha-voice-advanced,#studyDeviceVoiceSettings,#studyScopeDetails,.iroha-question-review,.iroha-listening-other-choices,.ct-guide)>summary::-webkit-details-marker{display:none${I}}
+:is(#iroha-voice-advanced,#studyDeviceVoiceSettings,#studyScopeDetails,.iroha-question-review,.iroha-listening-other-choices,.ct-guide)>summary::after{content:""${I};flex:none${I};width:8px${I};height:8px${I};margin:0 6px 4px 0${I};border-right:2.5px solid currentColor${I};border-bottom:2.5px solid currentColor${I};transform:rotate(45deg)${I};transition:transform .2s${I}}
+:is(#iroha-voice-advanced,#studyDeviceVoiceSettings,#studyScopeDetails,.iroha-question-review,.iroha-listening-other-choices,.ct-guide)[open]>summary::after{transform:rotate(-135deg)${I};margin:4px 6px 0 0${I}}
+:is(#screen-exam,#screen-evening) .iroha-listening-other-choices>summary{padding:10px 14px${I}}
+:is(#screen-exam,#screen-evening) .iroha-listening-other-choices>.iroha-choice-row{margin:0 8px 8px${I}}
 #screen-library .chat-msg .chat-speaker{font-size:.78rem${I};font-weight:800${I};color:${C.sub}${I};margin:0 4px 4px${I}}
 #screen-library .chat-bubble .chat-meaning-mask{width:auto${I};min-height:32px${I};padding:4px 10px${I};margin-top:6px${I};border-radius:10px${I};font-size:.8rem${I};font-weight:700${I}}
 #screen-library .chat-bubble .chat-meaning-mask:not(.reveal){background:none${I};padding-left:0${I}}
@@ -253,7 +255,7 @@ ${act(AUDIO)}{${pressed}}
 ${CHIP}{${chip}}
 ${act(CHIP)}{${pressed}}
 ${CHIP_ON}{${chipOn}}
-.iroha-settings-tabs,.rm-seg,.iroha-car-seg{background:transparent${I};border:0${I};box-shadow:none${I}}
+.rm-seg,.iroha-car-seg{background:transparent${I};border:0${I};box-shadow:none${I}}
 .evening-scope-chip b{color:inherit${I};font-family:${J}${I};font-weight:400${I}}
 /* 글자 버튼 */
 ${TEXT}{${textBtn}}

@@ -1,4 +1,4 @@
-<!DOCTYPE html><html class="notranslate" lang="ko" translate="no"><head><meta charset="utf-8"><script src="./study-neural-voice.js?v=20261207-voicevox-no7d"></script><script src="./study-voice.js?v=20261210-voicevox-no7e"></script><link rel="stylesheet" id="iroha-styles-1-base" href="./study-assets/iroha-styles-1-base-4621416f68979a34.css"><script src="./study-plan-policy.js?v=20261209u"></script><script src="./study-sync-before.js?v=20261204-reading-retry"></script>
+<!DOCTYPE html><html class="notranslate" lang="ko" translate="no"><head><meta charset="utf-8"><script src="./study-neural-voice.js?v=20261213b"></script><script src="./study-voice.js?v=20261213b"></script><link rel="stylesheet" id="iroha-styles-1-base" href="./study-assets/iroha-styles-1-base-4621416f68979a34.css"><script src="./study-plan-policy.js?v=20261209u"></script><script src="./study-sync-before.js?v=20261204-reading-retry"></script>
 <script id="iroha-release-runtime" src="./study-assets/iroha-release-runtime-a7d2c7d251b53bb4.js"></script><style id="iroha-boot-guard">/* Keep layout measurable during initialization. Only the startup home is visible. */
 body > :not(#studyDbBoot) { visibility: hidden !important; }
 </style><script src="./study-assets/shell-head-boot-d6318e5eb92dee1a.js"></script>  <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"> <title>일본어 학습</title> <meta name="iroha-version" content="1.0.7"> <meta content="yes" name="apple-mobile-web-app-capable"> <meta content="default" name="apple-mobile-web-app-status-bar-style"> <meta content="일본어 학습" name="apple-mobile-web-app-title"> <meta content="yes" name="mobile-web-app-capable"> <meta content="#5b5ce2" name="theme-color"> <script id="iroha-packed-tables-runtime" src="./study-assets/iroha-packed-tables-runtime-2bb72ea2200d4524.js"></script><script id="iroha-content-loader" src="./study-assets/iroha-content-loader-1cf7adaa68659833.js"></script>
@@ -530,7 +530,7 @@ body > :not(#studyDbBoot) { visibility: hidden !important; }
 <script id="iroha-audio-033-binding" src="./study-assets/iroha-audio-033-binding-4bd5c5bf438e72f1.js"></script>
 <script id="iroha-listening-choice-ko" src="./study-assets/iroha-listening-choice-ko-79001afc33a53e65.js"></script>
 <script id="iroha-audio-replay-policy-v2" src="./study-assets/iroha-audio-replay-policy-v2-9614c61b4fd67ce6.js"></script>
-<script id="iroha-car-listening-mode" src="./study-assets/iroha-car-listening-mode-9f0af42fb78ca0f0.js"></script>
+<script id="iroha-car-listening-mode" src="./study-assets/iroha-car-listening-mode-6114f3200ea8330f.js"></script>
 
 <script id="iroha-home-visible-total-v1" src="./study-assets/iroha-home-visible-total-v1-7e8b9601fd6adbd8.js"></script><script id="word-expression-action-labels-20261118" src="./study-assets/word-expression-action-labels-20261118-c1e0ababe3374c19.js"></script>
 <!-- 2026-11-18 content-only polish: A/B line break for the two newly added listening units. -->
@@ -589,7 +589,7 @@ body > :not(#studyDbBoot) { visibility: hidden !important; }
 
 <link rel="stylesheet" id="iroha-review-scroll-unification-20261124" href="./study-assets/iroha-review-scroll-unification-20261124-20f78323e0382d94.css">
 
-<script id="iroha-homonym-script-v1" src="./study-assets/iroha-homonym-script-v1-9fdb79f5f9bb4495.js"></script><link rel="stylesheet" id="iroha-styles-4-final-polish" href="./study-assets/iroha-styles-4-final-polish-8a2789d63cc9ab44.css">
+<script id="iroha-homonym-script-v1" src="./study-assets/iroha-homonym-script-v1-9fdb79f5f9bb4495.js"></script><link rel="stylesheet" id="iroha-styles-4-final-polish" href="./study-assets/iroha-styles-4-final-polish-8ca2b0f7b4cbf318.css">
 <script id="iroha-final-rating-summary" src="./study-assets/iroha-final-rating-summary-cea21fb5809c2429.js"></script>
 
 
@@ -613,5 +613,5 @@ body > :not(#studyDbBoot) { visibility: hidden !important; }
 <script id="iroha-review-ladder" src="./study-assets/iroha-review-ladder-d994402680c28de7.js"></script>
 <script id="iroha-synonym-choices" src="./study-assets/iroha-synonym-choices-71c81910902d5bec.js"></script>
 <script id="iroha-reading-groups" src="./study-assets/iroha-reading-groups-5cb1b2b701e0bd1a.js"></script>
-<script src="./study-events.js?v=20261209u"></script><script src="./study-choice-gloss.js?v=20261202-audit17"></script><script type="module" src="./study-sync.js?v=20261213a"></script><script id="stamp-detail" src="./study-assets/stamp-detail-81499b885f6bd41c.js"></script><script id="conn-trainer" src="./study-assets/conn-trainer-fd12738109665b9c.js"></script><script id="home-tidy" src="./study-assets/roadmap-68c3880a2d551e8c.js"></script><script id="game-theme" src="./study-assets/game-theme-6afcb37cee8516d9.js"></script><script id="game-home" src="./study-assets/game-home-cfb3963b1806169a.js"></script><script id="game-lesson" src="./study-assets/game-lesson-2cd00f12bf60ecb4.js"></script><script id="game-rest" src="./study-assets/game-rest-a701f516ae56f8dd.js"></script></body>
+<script src="./study-events.js?v=20261209u"></script><script src="./study-choice-gloss.js?v=20261202-audit17"></script><script type="module" src="./study-sync.js?v=20261213a"></script><script id="stamp-detail" src="./study-assets/stamp-detail-81499b885f6bd41c.js"></script><script id="conn-trainer" src="./study-assets/conn-trainer-fd12738109665b9c.js"></script><script id="home-tidy" src="./study-assets/roadmap-68c3880a2d551e8c.js"></script><script id="game-theme" src="./study-assets/game-theme-6afcb37cee8516d9.js"></script><script id="game-home" src="./study-assets/game-home-cfb3963b1806169a.js"></script><script id="game-lesson" src="./study-assets/game-lesson-2cd00f12bf60ecb4.js"></script><script id="game-rest" src="./study-assets/game-rest-f75e18ecb6de440d.js"></script></body>
 </html>
