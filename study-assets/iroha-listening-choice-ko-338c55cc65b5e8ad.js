@@ -72,17 +72,17 @@ function render(source,options,answerId,selectedId){
   const exact=meanings.length===1?meanings[0]:meanings.length===0?index.get(normalize(jp))||'':'';
   const right=String(o.id)===String(answerId),wrong=!right&&String(o.id)===String(selectedId);
   const ko=exact||(right&&source?.choices&&!source.kind?source.ko:'')
-   ||(meanings.length===0&&glosses.some(Boolean)?'단어 참고 뜻: '+glosses.map(v=>v||'뜻 미등록').join(' / '):'');
+   ||(meanings.length===0&&glosses.some(Boolean)?glosses.map(v=>v||'뜻 미등록').join(' / '):'');
   const letter=String.fromCharCode(65+i);
   const replay=source?.audioRef&&source.audioChoiceRanges?.[nativeIndex]
    ? '<button type="button" class="exam-btn iroha-listening-choice-audio" data-listening-choice-ref="'+esc(source.audioRef)+'" data-choice-index="'+nativeIndex+'" aria-label="'+letter+' 보기 다시 듣기">'+letter+' 다시 듣기</button>' : '';
-  const markup='<div class="iroha-choice-row '+(right?'is-answer':wrong?'is-chosen-wrong':'')+'"><span class="iroha-choice-letter">'+letter+'.</span><div class="iroha-listening-choice-text"><div lang="ja">'+esc(jp)+'</div><div class="iroha-choice-label">'+esc(ko||'선택지 뜻 미등록')+(right?' · 정답':wrong?' · 내가 선택한 오답':'')+'</div></div>'+replay+'</div>';
+  const markup='<div class="iroha-choice-row '+(right?'is-answer':wrong?'is-chosen-wrong':'')+'"><span class="iroha-choice-letter">'+letter+'.</span><div class="iroha-listening-choice-text"><div lang="ja">'+esc(jp)+'</div><div class="iroha-choice-label">'+esc(ko||'선택지 뜻 미등록')+(right?' · 정답':wrong?' · 내 답':'')+'</div></div>'+replay+'</div>';
   return {markup,priority:right?2:wrong?1:0};
  });
  const focus=rows.filter(row=>row.priority).sort((a,b)=>b.priority-a.priority);
  const rest=rows.filter(row=>!row.priority);
  return '<section class="iroha-all-choice-meaning phase4-listening-choices" aria-label="청해 보기 해석">'+focus.map(row=>row.markup).join('')
-  +(rest.length?'<details class="iroha-listening-other-choices"><summary>모든 보기 해석</summary>'+rest.map(row=>row.markup).join('')+'</details>':'')+'</section>';
+  +(rest.length?'<details class="iroha-listening-other-choices"><summary>나머지 보기 해석</summary>'+rest.map(row=>row.markup).join('')+'</details>':'')+'</section>';
 }
 document.addEventListener('click', event => {
  const button=event.target.closest?.('button[data-listening-choice-ref]');

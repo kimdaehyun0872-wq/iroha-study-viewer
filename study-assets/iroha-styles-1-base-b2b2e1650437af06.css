@@ -15011,7 +15011,7 @@ h3,
     row-gap:2px!important;
     text-align:left!important;
   }
-  html body.iroha-modern #screen-exam .exam-action[onclick="app.openExamVocab()"]>i {
+  html body.iroha-modern #screen-exam .exam-action[onclick="app.openExamVocab()"]:has(>span)>i {
     grid-row:1/3!important;
   }
   html body.iroha-modern #screen-exam .exam-action[onclick="app.openExamVocab()"]>:is(b,span) {

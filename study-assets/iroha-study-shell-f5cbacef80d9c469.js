@@ -92,7 +92,7 @@ title=page.classList.contains('exam-reading')?'독해':'실전 교재';
 phase=raw==='실전 교재'?'':raw;
 counter=$('examView')?.querySelector('.exam-section-title>span')?.textContent||'';
 for(const h of page.querySelectorAll('.exam-section-title h2'))
-flag(h,'design-duplicate-heading',h.textContent.trim()===raw.trim());
+flag(h,'design-duplicate-heading',[raw.trim(),raw.split('·')[0].trim()].includes(h.textContent.trim()));
 }
 if(!original)return;
 flag(head,'iroha-shell-header',true);

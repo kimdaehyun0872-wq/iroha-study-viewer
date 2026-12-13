@@ -1634,8 +1634,18 @@
   }
   html body.iroha-modern :is(#screen-exam,#screen-evening) .exam-question-card .exam-feedback .iroha-all-choice-meaning {
     border:0!important;
-    padding:12px!important;
+    padding:0!important;
     margin:8px 0 12px!important;
+    background:transparent!important;
+  }
+  /* 보기 해석: 정답은 초록, 내가 고른 오답은 붉은 테두리 */
+  html body.iroha-modern #screen-exam .iroha-all-choice-meaning .iroha-choice-row.is-answer {
+    background:#E8F8F2!important;
+    border:1.5px solid #2BB58F!important;
+  }
+  html body.iroha-modern #screen-exam .iroha-all-choice-meaning .iroha-choice-row.is-chosen-wrong {
+    background:#FFFFFF!important;
+    border:1.5px solid #F08A6C!important;
   }
   html body.iroha-modern :is(#screen-exam,#screen-evening) .iroha-all-choice-meaning .iroha-corrected {
     margin-top:var(--polish-card-gap)!important;
